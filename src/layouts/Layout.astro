@@ -1,83 +1,32 @@
 ---
-import "../styles/global.css";
-import WhatsAppFAB from "../components/WhatsAppFAB.astro";
-
-const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? "50687654321";
+import '../styles/layers.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import { localePath, useTranslations, type Locale } from '../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ?? import.meta.env.PUBLIC_SITE_URL;
+const url = (locale: Locale) => {
+  const path = localePath(Astro.url.pathname, locale);
+  return site ? new URL(path, site).href : path;
+};
 ---
-
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- SEO -->
-    <title>
-      Waterfall & Sugarcane El Flaco — Turismo Natural en Costa Rica
-    </title>
-    <meta
-      name="description"
-      content="Vive la dulzura de la naturaleza. Visita nuestra cascada, disfruta jugo de caña recién molido y descubre una experiencia de turismo rural única. Reserva tu visita hoy."
-    />
-    <meta
-      property="og:title"
-      content="Waterfall & Sugarcane El Flaco — Turismo Natural"
-    />
-    <meta
-      property="og:description"
-      content="Cascada, caña de azúcar y naturaleza pura. Una experiencia familiar inolvidable."
-    />
-    <meta property="og:image" content="/og-image.jpg" />
-    <meta property="og:type" content="website" />
-
-    <!-- Fuentes: Preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Preload fuente crítica serif (Playfair Display 700) -->
-    <link
-      rel="preload"
-      href="https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
-    <!-- Google Fonts stylesheet -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <link rel="alternate" hreflang="es" href={url('es')} />
+    <link rel="alternate" hreflang="en" href={url('en')} />
+    <link rel="alternate" hreflang="x-default" href={url('es')} />
+    {site && <link rel="canonical" href={url(lang)} />}
   </head>
-  <body class="bg-bg text-text font-sans antialiased">
-    <slot />
-    <WhatsAppFAB whatsappNumber={whatsappNumber} />
-
-    <!-- Scroll-Reveal fallback para Firefox (IntersectionObserver) -->
-    <script>
-      if (
-        !CSS.supports(
-          "(animation-timeline: view()) and (animation-range: entry)",
-        )
-      ) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15 },
-        );
-
-        document.querySelectorAll("[data-reveal]").forEach((el) => {
-          observer.observe(el);
-        });
-      }
-    </script>
-  </body>
+  <body><slot /></body>
 </html>

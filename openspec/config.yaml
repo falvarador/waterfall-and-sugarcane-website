@@ -1,34 +1,44 @@
 schema: spec-driven
-githubCopilot:
-  cloudAgent: false
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  Project: Waterfall and Sugarcane el Flaco (Promotional & Booking Website)
+  Stack: Astro (Static Site Generation), Vanilla CSS (Modern Native), Vanilla JS (Light DOM Web Components)
+  Languages: Bilingual (Spanish 'es' as default locale, English 'en' as secondary locale)
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  1. Core Architecture & Astro Guidelines:
+     - Generate a 100% static website using Astro (.astro components) with zero unnecessary client-side JavaScript.
+     - Strictly remove Tailwind CSS and any utility-class CSS frameworks: uninstall @astrojs/tailwind, delete tailwind.config.*, and strip all Tailwind utility classes from existing .astro and .html files.
+     - Organize components by domain/feature (e.g., src/features/tours/, src/features/gallery/, src/features/booking/).
+     - Colocate HTML markup, scoped/layered CSS (<style>), and component interactivity (<script>) inside single .astro files to leverage Astro's native bundling and encapsulation.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  2. Modern Vanilla CSS Architecture:
+     - Maintain global stylesheets in src/styles/ (layers.css, reset.css, tokens.css, base.css).
+     - Enforce deterministic specificity using Cascade Layers: `@layer reset, tokens, base, layout, components, utilities;`. Wrap component <style> blocks inside `@layer components { ... }`.
+     - Define semantic design tokens in tokens.css using `oklch()` colors (earthy foliage greens, warm sugarcane amber/gold, natural neutrals) and fluid typography/spacing scales via `clamp()`.
+     - Use modern native CSS capabilities: CSS Nesting (`&`), Container Queries (`@container` with `container-type: inline-size`), `:has()`, `:is()`, `:where()`, `aspect-ratio`, intrinsic CSS Grid (`repeat(auto-fit, minmax(min(100%, 20rem), 1fr))`), and `@starting-style` transitions with `prefers-reduced-motion` support.
+
+  3. Interactivity via Light DOM Web Components:
+     - Implement all required client-side interactivity using standard Custom Elements (`customElements.define('wf-...', class extends HTMLElement { ... })`) operating strictly in the Light DOM (never call `this.attachShadow()`).
+     - Light DOM ensures global tokens, cascade layers, and Astro component styles apply directly without Shadow DOM encapsulation barriers.
+     - Define the custom element HTML tag directly in the .astro template and register the HTMLElement class inside the `<script>` tag of that exact same .astro file.
+     - Follow progressive enhancement: core content, images, and WhatsApp booking links must render and work in plain HTML before JS hydrates.
+
+  4. Multi-Language Support (i18n - ES & EN):
+     - Use Astro's built-in i18n routing in astro.config.mjs (`defaultLocale: 'es'`, `locales: ['es', 'en']`, `prefixDefaultLocale: false` so `/` serves Spanish and `/en/` serves English).
+     - Store translation dictionaries in src/i18n/es.ts and src/i18n/en.ts with a typed `useTranslations(lang)` helper.
+     - Render dynamic `<html lang={lang}>`, `<link rel="alternate" hreflang="...">`, and localized SEO metadata in the base layout.
+     - Provide an accessible language switcher (`<wf-lang-switcher>`) that preserves the current route when toggling between Spanish and English.
+
+rules:
+  proposal:
+    - Focus proposals on visual hierarchy, eco-tourism editorial aesthetics, and clear WhatsApp conversion paths.
+    - Explicitly list any legacy Tailwind files, configs, or classes scheduled for removal.
+  specs:
+    - Specify responsive behavior in terms of CSS Container Queries (`@container`) and fluid `clamp()` tokens rather than fixed pixel breakpoints.
+    - Define bilingual content requirements (`es` and `en`) and `hreflang` SEO attributes for every page or route spec.
+  design:
+    - Break down UI into feature-grouped .astro components with explicit `<style>` (`@layer components`) and Light DOM `<script>` responsibilities.
+    - Use `astro:assets` (`<Picture>` / `<Image>`) for all photography with explicit aspect ratios and modern formats (AVIF/WebP).
+  tasks:
+    - Start implementation tasks by removing Tailwind CSS dependencies/classes and establishing `src/styles/` (`layers.css`, `tokens.css`, `reset.css`) and `src/i18n/`.
+    - Include verification tasks confirming zero Tailwind classes remain, Light DOM custom elements work without Shadow DOM, and `astro build` compiles both `/` and `/en/` cleanly.

@@ -1,0 +1,31 @@
+---
+import { useTranslations, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const t = useTranslations(Astro.props.lang);
+const names = ['Laura Campos', 'Carlos Mendoza', 'Ana Rodríguez'];
+---
+<section id="testimonios" class="section">
+  <div class="wrap">
+    <p class="eyebrow">{t.nav[2]}</p>
+    <h2>{t.visitors}</h2>
+    <div class="quotes">
+      {t.quotes.map((quote, i) => (
+        <figure>
+          <span aria-hidden="true">★★★★★</span>
+          <blockquote>“{quote}”</blockquote>
+          <figcaption>{names[i]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  @layer components {
+    section { background: var(--forest); color: var(--cream) }
+    .quotes { margin-top: 3rem; display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)) }
+    figure { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem }
+    span { color: var(--amber); letter-spacing: .15em }
+    blockquote { font: italic 350 1.3rem/1.5 var(--display) }
+    figcaption { font-weight: 600 }
+  }
+</style>

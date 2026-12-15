@@ -1,0 +1,23 @@
+@layer base {
+  html { scroll-padding-top: calc(var(--header) + .5rem) }
+  body { color: var(--forest); background: var(--cream); font: 400 1rem/1.6 var(--body) }
+  :is(h1, h2, h3) { font: 440 var(--heading)/1.09 var(--display); letter-spacing: -.045em; text-wrap: balance }
+  h3 { font-size: 1.65rem; letter-spacing: -.025em }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 5px }
+  .eyebrow { display: flex; align-items: center; gap: .8rem; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .17em; margin-bottom: 1rem }
+  .eyebrow::before { content: ''; width: 2.5rem; height: 2px; background: var(--amber) }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+    padding: 1rem 1.55rem; border-radius: 3rem; background: var(--amber);
+    color: var(--forest); font-weight: 700; transition: background .2s;
+    &:hover { background: var(--cream) }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important }
+  }
+}
+@layer layout {
+  .wrap { width: min(100% - 2 * var(--gutter), 88rem); margin-inline: auto; container-type: inline-size }
+  .section { padding-block: var(--space) }
+}

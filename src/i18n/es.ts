@@ -1,0 +1,33 @@
+export default {
+  title: 'El Flaco | Cascada y jugo de caña en Costa Rica',
+  description: 'Recorre los senderos de nuestra finca familiar, descubre la cascada y prueba el jugo de caña recién molido en Costa Rica.',
+  nav: ['Inicio', 'Experiencias', 'Opiniones', 'Cómo llegar'],
+  menu: 'Menú', language: 'Cambiar idioma', reserve: 'Reservar', contact: 'Contacto',
+  headline: 'Vive la dulzura', highlight: 'de la naturaleza',
+  intro: 'Una cascada escondida, jugo de caña recién molido y senderos entre el verde de nuestra finca familiar.',
+  book: 'Reservar por WhatsApp', explore: 'Explorar experiencias',
+  message: 'Hola, me gustaría reservar una visita a Waterfall & Sugarcane El Flaco.',
+  previous: 'Imagen anterior', next: 'Imagen siguiente', reviews: 'reseñas',
+  eyebrow: 'Descubre El Flaco', experiences: 'Experiencias en la finca',
+  activities: [
+    { name: 'La cascada', alt: 'Cascada rodeada de vegetación tropical', text: 'Sigue el sonido del agua hasta la poza y descansa a la sombra de los árboles.' },
+    { name: 'Del trapiche al vaso', alt: 'Vaso de jugo junto a tallos de caña', text: 'Mira cómo molemos la caña y prueba el primer jugo que sale del trapiche, sin aditivos.' },
+    { name: 'Caminata guiada', alt: 'Sendero entre helechos del bosque', text: 'Camina con nosotros por los senderos de la finca y aprende a reconocer las aves y plantas del bosque.' },
+  ],
+  included: 'Incluido en la visita',
+  family: 'Tres generaciones de nuestra familia han cultivado esta tierra. Hoy compartimos nuestros senderos, las hamacas y mesas de picnic con las familias que nos visitan. También puedes llevarte productos artesanales de la finca.',
+  visitors: 'Más de 500 familias nos han visitado',
+  quotes: [
+    'El jugo de caña era increíblemente fresco y delicioso, y la caminata a la cascada fue mágica.',
+    'El sonido de la cascada es muy relajante y el jugo de caña te recarga de energía.',
+    'Es el mejor jugo de caña que he probado en mi vida. Ver cómo lo muelen al instante es un espectáculo.',
+  ],
+  plan: 'Planea tu visita', steps: [
+    'Escríbenos con la fecha que tienes en mente y el número de personas.',
+    'Te confirmamos la disponibilidad y te enviamos las indicaciones para llegar.',
+    'Al llegar, te acompañamos a recorrer la finca y conocer el trapiche.',
+  ],
+  call: 'Llamar', form: 'Enviar una consulta', name: 'Nombre completo', phone: 'Teléfono',
+  email: 'Correo electrónico (opcional)', body: 'Mensaje', send: 'Enviar mensaje',
+  directions: 'Abrir en Google Maps', top: 'Volver arriba',
+};
