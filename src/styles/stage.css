@@ -1,0 +1,445 @@
+@layer components {
+  .scroll-track {
+    height: 620vh;
+    position: relative;
+  }
+
+  .stage-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: clip;
+    background: var(--ink);
+    isolation: isolate;
+  }
+
+  /* Shared 16:9 cover-sized overscan canvas so all z-planes stay aligned across aspect ratios */
+  .stage-canvas {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100vw, calc(100dvh * 16 / 9));
+    height: max(100dvh, calc(100vw * 9 / 16));
+    transform: translate(-50%, -50%) scale(1.08);
+    transform-origin: center;
+    overflow: clip;
+  }
+
+  .chapter {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    isolation: isolate;
+    z-index: 1;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .chapter.is-incoming {
+    z-index: 2;
+  }
+
+  .chapter.is-active {
+    visibility: visible;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: center;
+  }
+
+  .z-scene {
+    z-index: 1;
+  }
+
+  /* Monumental Z-sandwiched cover title inside Ch1 shared 16:9 stack: behind s1-mid (3) & s1-near (4) */
+  .cover-title {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: clamp(22%, 23.5dvh, 27.5%);
+    transform: translate3d(-50%, 0, 0);
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 460;
+    font-size: clamp(3.5rem, min(13.2vw, 20.5dvh), 12.2rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    color: var(--cream);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .z-mid {
+    z-index: 3;
+  }
+
+  .z-near {
+    z-index: 4;
+  }
+
+  .wipe-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 12;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Viewport-bound copy layer so beats stay cleanly inset on both desktop and 390px mobile */
+  .copy-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .beat {
+    position: absolute;
+    max-width: min(33rem, calc(100vw - 2 * var(--gutter)));
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    color: var(--cream);
+    isolation: isolate;
+  }
+
+  .beat.is-visible {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Feathered edge-free scrim for effortless WCAG 2.1 contrast over textured photography */
+  .beat::before {
+    content: '';
+    position: absolute;
+    inset: -3.25rem -4rem;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(8, 23, 17, 0.7) 22%,
+      rgba(8, 23, 17, 0.4) 64%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  .beat h2 {
+    margin-bottom: 0.95rem;
+  }
+
+  .beat p + p,
+  .beat blockquote {
+    margin-top: 0.85rem;
+  }
+
+  .beat .actions {
+    margin-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .beat-cover-sub {
+    left: var(--gutter);
+    bottom: clamp(2.25rem, 6.5dvh, 4.5rem);
+    max-width: min(29rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .beat-left {
+    left: var(--gutter);
+    top: 50%;
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .beat-upper-left {
+    left: var(--gutter);
+    top: clamp(5.5rem, 15dvh, 9.5rem);
+  }
+
+  .beat-right {
+    right: var(--gutter);
+    top: clamp(5.5rem, 14dvh, 9rem);
+    max-width: min(31rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .beat-center {
+    left: 50%;
+    top: clamp(4.75rem, 14dvh, 8.5rem);
+    transform: translate3d(-50%, 0, 0);
+    width: min(38rem, calc(100vw - 2 * var(--gutter)));
+    max-width: min(38rem, calc(100vw - 2 * var(--gutter)));
+    text-align: center;
+  }
+
+  .beat-center p {
+    margin-inline: auto;
+  }
+
+  .beat-center .actions {
+    justify-content: center;
+  }
+
+  .quote-card {
+    margin-top: 1.1rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(246, 244, 236, 0.28);
+  }
+
+  .quote-card blockquote {
+    margin: 0;
+    font: italic 380 var(--text-body)/1.48 var(--display);
+    color: var(--cream);
+  }
+
+  .quote-card figcaption {
+    margin-top: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  .legal-note {
+    margin-top: 1.1rem;
+    font-size: var(--text-sm);
+    color: var(--cream-muted);
+  }
+
+  /* Minimal corner header: hidden at p = 0, bar-free wordmark + action buttons once scrolled */
+  .corner-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.1rem, 2.4dvh, 1.85rem) var(--gutter) 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms;
+  }
+
+  .corner-nav.is-shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .brand-mark {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2rem;
+    background: rgba(8, 23, 17, 0.56);
+  }
+
+  .corner-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 1.05rem;
+    border-radius: 2rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--cream);
+    background: rgba(8, 23, 17, 0.72);
+    border: 1px solid rgba(246, 244, 236, 0.35);
+    transition:
+      background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-pill:hover {
+    background: var(--cream);
+    color: var(--ink);
+    border-color: var(--cream);
+  }
+
+  .nav-pill-primary {
+    background: var(--amber);
+    color: var(--ink);
+    border-color: var(--amber);
+  }
+
+  .nav-pill-primary:hover {
+    background: var(--cream);
+    color: var(--ink);
+    border-color: var(--cream);
+  }
+
+  /* Boot loader gated on Beat-0 visible images */
+  #stage-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--display);
+    font-size: 1.75rem;
+    transition: opacity 280ms ease-out;
+  }
+
+  #stage-loader.is-ready {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Native modal dialogs following Modern Web Guidance */
+  dialog.site-dialog {
+    margin: auto;
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(86dvh, 42rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid rgba(246, 244, 236, 0.2);
+    border-radius: 1.25rem;
+    background: var(--forest);
+    color: var(--cream);
+    overscroll-behavior: contain;
+  }
+
+  dialog.site-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(8, 23, 17, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dialog-head h2 {
+    font-size: 1.6rem;
+  }
+
+  .dialog-close {
+    padding: 0.45rem 0.9rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(246, 244, 236, 0.35);
+    font-size: var(--text-sm);
+    color: var(--cream);
+  }
+
+  .dialog-close:hover {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .dialog-stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dialog-form {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .dialog-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+  }
+
+  .dialog-form input,
+  .dialog-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(246, 244, 236, 0.28);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .dialog-map-frame {
+    width: 100%;
+    aspect-ratio: 1.45;
+    min-height: 16rem;
+    border: 0;
+    border-radius: 0.9rem;
+    background: var(--ink);
+  }
+
+  .review-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .review-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(246, 244, 236, 0.16);
+  }
+
+  .review-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .review-item blockquote {
+    margin: 0.35rem 0;
+    font: italic 380 var(--text-body)/1.45 var(--display);
+  }
+
+  .review-item figcaption {
+    font-size: var(--text-sm);
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  @media (width < 46rem) {
+    .cover-title {
+      top: 22%;
+      font-size: clamp(3.3rem, 15.5vw, 5.2rem);
+    }
+
+    .beat-right,
+    .beat-left,
+    .beat-upper-left {
+      left: var(--gutter);
+      right: var(--gutter);
+      top: auto;
+      bottom: clamp(2rem, 6dvh, 3.5rem);
+      transform: none;
+      max-width: none;
+    }
+
+    .beat-center {
+      top: clamp(4.75rem, 12dvh, 6.5rem);
+    }
+
+    .nav-hide-mobile {
+      display: none;
+    }
+  }
+}

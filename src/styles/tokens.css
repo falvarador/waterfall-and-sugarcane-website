@@ -1,15 +1,19 @@
 @layer tokens {
   :root {
-    --forest: oklch(28% .052 159);
-    --leaf: oklch(43% .075 151);
-    --amber: oklch(84% .143 83);
-    --cream: oklch(98% .013 90);
-    --muted: oklch(41% .025 154);
+    --ink: #081711;
+    --forest: #0C2319;
+    --leaf: #2D5E3E;
+    --amber: #E5B24C;
+    --cream: #F6F4EC;
+    --cream-muted: #D8D4C5;
+
     --display: 'Fraunces Variable', Georgia, serif;
     --body: 'DM Sans Variable', system-ui, sans-serif;
-    --heading: clamp(2.25rem, 4.2vw, 4rem);
-    --gutter: clamp(1.25rem, 6.5vw, 8rem);
-    --space: clamp(3.5rem, 6vw, 7rem);
-    --header: clamp(4.5rem, 7vw, 6rem);
+
+    --text-h2: clamp(1.85rem, min(3.4vw, 5.2dvh), 3.1rem);
+    --text-body: clamp(1rem, min(1.15vw, 2.05dvh), 1.125rem);
+    --text-sm: 0.9rem;
+
+    --gutter: clamp(1.5rem, 6vw, 7rem);
   }
 }

@@ -1,0 +1,127 @@
+---
+import { localePath, useTranslations, type Locale } from '../../i18n';
+import WhatsApp from '../booking/WhatsApp.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const alternate: Locale = lang === 'es' ? 'en' : 'es';
+const altHref = localePath(Astro.url.pathname, alternate);
+---
+
+<div id="stage-loader" aria-hidden="true">{t.brand}</div>
+
+<nav class="corner-nav" aria-label={t.brand} inert>
+  <a class="brand-mark" href="#inicio" data-scroll-top aria-label={t.topLabel}>
+    {t.brand}
+  </a>
+  <div class="corner-actions">
+    <a class="nav-pill" href={altHref} hreflang={alternate} lang={alternate} aria-label={t.language}>
+      {t.alternateLabel}
+    </a>
+    <button type="button" class="nav-pill nav-hide-mobile" data-open-dialog="dialog-map">
+      {t.directionsBtn}
+    </button>
+    <button type="button" class="nav-pill nav-pill-primary" data-open-dialog="dialog-book">
+      {t.reserveBtn}
+    </button>
+  </div>
+</nav>
+
+<div class="scroll-track" id="inicio">
+  <div class="stage-viewport">
+    <div class="stage-canvas">
+      <!-- Chapter 1: Full-Bleed Waterfall Cover with Z-Sandwiched Monumental Title -->
+      <section class="chapter is-active" data-chapter="1" aria-label={t.coverTitle}>
+        <img class="layer z-scene" src="/assets/layers/s1-scene-3840.webp" alt={t.alts.s1Scene} />
+        <h1 class="cover-title">{t.coverTitle}</h1>
+        <img class="layer z-mid" src="/assets/layers/s1-mid-3840.webp" alt={t.alts.s1Mid} />
+        <img class="layer z-near" src="/assets/layers/s1-near-3840.webp" alt={t.alts.s1Near} />
+      </section>
+
+      <!-- Chapter 2: Shaded Forest Trail & Howler Monkey -->
+      <section class="chapter" data-chapter="2" aria-label={t.ch2Title}>
+        <img class="layer z-scene" src="/assets/layers/s2-scene-3840.webp" alt={t.alts.s2Scene} />
+        <img class="layer z-mid" src="/assets/layers/s2-mid-3840.webp" alt={t.alts.s2Mid} />
+        <img class="layer z-near" src="/assets/layers/s2-near-3840.webp" alt={t.alts.s2Near} />
+      </section>
+
+      <!-- Chapter 3: Sugarcane Fields & Chilled Fresh Juice -->
+      <section class="chapter" data-chapter="3" aria-label={t.ch3Title}>
+        <img class="layer z-scene" src="/assets/layers/s3-scene-3840.webp" alt={t.alts.s3Scene} />
+        <img class="layer z-mid" src="/assets/layers/s3-mid-3840.webp" alt={t.alts.s3Mid} />
+        <img class="layer z-near" src="/assets/layers/s3-near-3840.webp" alt={t.alts.s3Near} />
+      </section>
+
+      <!-- Chapter 4: Three Generations & Traditional Wood-Fired Cauldron -->
+      <section class="chapter" data-chapter="4" aria-label={t.ch4Title}>
+        <img class="layer z-scene" src="/assets/layers/s4-scene-3840.webp" alt={t.alts.s4Scene} />
+        <img class="layer z-mid" src="/assets/layers/s4-mid-3840.webp" alt={t.alts.s4Mid} />
+        <img class="layer z-near" src="/assets/layers/s4-near-3840.webp" alt={t.alts.s4Near} />
+      </section>
+
+      <!-- Chapter 5: Golden-Hour Mountain Finale & Booking -->
+      <section class="chapter" data-chapter="5" aria-label={t.ch5Title}>
+        <img class="layer z-scene" src="/assets/layers/s5-scene-3840.webp" alt={t.alts.s5Scene} />
+        <img class="layer z-mid" src="/assets/layers/s5-mid-3840.webp" alt={t.alts.s5Mid} />
+        <img class="layer z-near" src="/assets/layers/s5-near-3840.webp" alt={t.alts.s5Near} />
+      </section>
+
+      <!-- Organic One-Way Physical Transition Wipes -->
+      <img class="wipe-layer" data-wipe="foliage-left" src="/assets/layers/wipe-foliage-left-3840.webp" alt="" aria-hidden="true" />
+      <img class="wipe-layer" data-wipe="foliage-right" src="/assets/layers/wipe-foliage-right-3840.webp" alt="" aria-hidden="true" />
+      <img class="wipe-layer" data-wipe="trunk" src="/assets/layers/wipe-trunk-3840.webp" alt="" aria-hidden="true" />
+    </div>
+  </div>
+</div>
+
+<!-- Viewport-aligned editorial copy beats -->
+<div class="copy-viewport">
+  <div class="beat beat-cover-sub is-visible" data-beat="1">
+    <p>{t.coverSubtitle}</p>
+  </div>
+
+  <div class="beat beat-left" data-beat="2">
+    <h2>{t.ch2Title}</h2>
+    <p>{t.ch2Body}</p>
+  </div>
+
+  <div class="beat beat-upper-left" data-beat="3">
+    <h2>{t.ch3Title}</h2>
+    <p>{t.ch3Body}</p>
+  </div>
+
+  <div class="beat beat-right" data-beat="4">
+    <h2>{t.ch4Title}</h2>
+    <p>{t.ch4Body}</p>
+    <figure class="quote-card">
+      <blockquote>“{t.ch4Quote}”</blockquote>
+      <figcaption>{t.ch4Author}</figcaption>
+    </figure>
+    <div class="actions">
+      <button type="button" class="button button-ghost" data-open-dialog="dialog-reviews">
+        {t.reviewsBtn}
+      </button>
+    </div>
+  </div>
+
+  <div class="beat beat-center" data-beat="5">
+    <h2>{t.ch5Title}</h2>
+    <p>{t.ch5Body}</p>
+    <div class="actions">
+      <WhatsApp lang={lang} />
+      <button type="button" class="button button-ghost" data-open-dialog="dialog-map">
+        {t.directionsBtn}
+      </button>
+    </div>
+    <p class="legal-note">© {new Date().getFullYear()} Waterfall &amp; Sugarcane El Flaco</p>
+  </div>
+</div>
+
+<script>
+  import { initParallaxStage } from '../../scripts/stage';
+  initParallaxStage();
+</script>
