@@ -1,7 +1,7 @@
 export default {
   title: 'El Flaco | Cascada y jugo de caña en Costa Rica',
   description: 'Recorre los senderos de nuestra finca familiar, descubre la cascada y prueba el jugo de caña recién molido en Costa Rica.',
-  nav: ['Inicio', 'Experiencias', 'Opiniones', 'Cómo llegar'],
+  nav: ['Inicio', 'Experiencias', 'Galería', 'Opiniones', 'Cómo llegar'],
   menu: 'Menú', language: 'Cambiar idioma', reserve: 'Reservar', contact: 'Contacto',
   headline: 'Vive la dulzura', highlight: 'de la naturaleza',
   intro: 'Una cascada escondida, jugo de caña recién molido y senderos entre el verde de nuestra finca familiar.',
@@ -16,6 +16,48 @@ export default {
   ],
   included: 'Incluido en la visita',
   family: 'Tres generaciones de nuestra familia han cultivado esta tierra. Hoy compartimos nuestros senderos, las hamacas y mesas de picnic con las familias que nos visitan. También puedes llevarte productos artesanales de la finca.',
+  panoramaEyebrow: 'Nuestra tierra',
+  panoramaAlt: 'Vista panorámica de las montañas de Guanacaste al atardecer',
+  stats: [
+    { value: '3', label: 'Generaciones' },
+    { value: '500+', label: 'Familias' },
+    { value: '100%', label: 'Natural y familiar' },
+  ],
+  galleryEyebrow: 'La finca en imágenes',
+  galleryTitle: 'Un recorrido visual por El Flaco',
+  galleryLead: 'Desde la llegada por senderos de montaña hasta la poza esmeralda, la fauna del bosque y el calor del fogón tradicional.',
+  gallery: [
+    {
+      title: 'Llegada de aventura',
+      caption: 'Rutas de montaña rodeadas de bosque tropical seco.',
+      alt: 'Cuadraciclos estacionados en un claro rodeado de árboles verdes',
+    },
+    {
+      title: 'Los cañales',
+      caption: 'Nuestra caña crece al aire libre bajo el sol de Guanacaste.',
+      alt: 'Plantación de caña de azúcar y camino de tierra roja hacia las montañas',
+    },
+    {
+      title: 'El mirador verde',
+      caption: 'Valles abiertos que abrazan cada sendero de la finca.',
+      alt: 'Vista de las montañas verdes de Guanacaste detrás de hojas de caña',
+    },
+    {
+      title: 'La poza esmeralda',
+      caption: 'Agua fresca de montaña entre rocas volcánicas y sombra.',
+      alt: 'Cascada cayendo sobre una poza verde rodeada de vegetación',
+    },
+    {
+      title: 'Fauna del bosque',
+      caption: 'Los monos congos acompañan la caminata entre las ramas.',
+      alt: 'Mono congo negro observando entre hojas verdes del bosque',
+    },
+    {
+      title: 'Fogón tradicional',
+      caption: 'El fuego de leña y los sabores artesanales de siempre.',
+      alt: 'Olla humeante sobre fogón de leña tradicional al aire libre',
+    },
+  ],
   visitors: 'Más de 500 familias nos han visitado',
   quotes: [
     'El jugo de caña era increíblemente fresco y delicioso, y la caminata a la cascada fue mágica.',

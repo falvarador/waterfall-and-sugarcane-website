@@ -6,11 +6,13 @@ const names = ['Laura Campos', 'Carlos Mendoza', 'Ana Rodríguez'];
 ---
 <section id="testimonios" class="section">
   <div class="wrap">
-    <p class="eyebrow">{t.nav[2]}</p>
-    <h2>{t.visitors}</h2>
+    <div data-reveal="up">
+      <p class="eyebrow">{t.nav[3]}</p>
+      <h2>{t.visitors}</h2>
+    </div>
     <div class="quotes">
       {t.quotes.map((quote, i) => (
-        <figure>
+        <figure data-reveal="up" data-stagger={String(i + 1)}>
           <span aria-hidden="true">★★★★★</span>
           <blockquote>“{quote}”</blockquote>
           <figcaption>{names[i]}</figcaption>

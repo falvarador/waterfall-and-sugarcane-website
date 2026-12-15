@@ -10,7 +10,7 @@ const map = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.95235378
 ---
 <section id="contacto" class="section wrap">
   <div class="visit">
-    <div>
+    <div data-reveal="up">
       <p class="eyebrow">{t.contact}</p>
       <h2>{t.plan}</h2>
       <ol>{t.steps.map(step => <li>{step}</li>)}</ol>
@@ -29,9 +29,9 @@ const map = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.95235378
         </details>
       )}
     </div>
-    <div id="ubicacion">
-      <p class="eyebrow">{t.nav[3]}</p>
-      <iframe src={map} title={t.nav[3]} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div id="ubicacion" data-reveal="scale" data-stagger="2">
+      <p class="eyebrow">{t.nav[4]}</p>
+      <iframe src={map} title={t.nav[4]} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <a href="https://www.google.com/maps/search/?api=1&query=Waterfall+y+sugar+cane+juice+El+Flaco+Costa+Rica">{t.directions} ↗</a>
     </div>
   </div>

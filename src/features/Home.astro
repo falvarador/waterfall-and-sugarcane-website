@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from './navigation/Header.astro';
 import Hero from './tours/Hero.astro';
 import Experiences from './tours/Experiences.astro';
+import FarmStory from './tours/FarmStory.astro';
 import Reviews from './visitors/Reviews.astro';
 import Visit from './booking/Visit.astro';
 import { useTranslations, type Locale } from "../i18n";
@@ -14,6 +15,7 @@ const { lang } = Astro.props;
   <main>
     <Hero lang={lang} />
     <Experiences lang={lang} />
+    <FarmStory lang={lang} />
     <Reviews lang={lang} />
     <Visit lang={lang} />
   </main>

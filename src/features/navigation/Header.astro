@@ -4,7 +4,7 @@ import { useTranslations, type Locale } from '../../i18n';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const anchors = ['inicio', 'servicios', 'testimonios', 'ubicacion'];
+const anchors = ['inicio', 'servicios', 'galeria', 'testimonios', 'ubicacion'];
 const links = anchors.map((id, i) => ({ id, label: t.nav[i] }));
 ---
 <wf-header>
@@ -33,6 +33,7 @@ const links = anchors.map((id, i) => ({ id, label: t.nav[i] }));
       </details>
     </div>
   </header>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </wf-header>
 <script>
   customElements.define('wf-header', class extends HTMLElement {
