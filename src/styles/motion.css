@@ -1,0 +1,247 @@
+@layer utilities {
+  /* Frames remain clipped with overflow: clip so view-timelines stay intact */
+  wf-gallery,
+  .panorama-band,
+  .parallax-frame {
+    overflow: clip;
+  }
+
+  .parallax-frame {
+    border-radius: 1rem;
+  }
+
+  .parallax-frame picture,
+  .parallax-frame img,
+  .panorama-media picture,
+  .panorama-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .scroll-progress {
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--amber);
+    transform-origin: left;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+
+  /* Opt in to motion only when user has no reduced-motion preference */
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. Top scroll-progress hairline driven by root scroller */
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes scroll-progress-fill {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+
+      .scroll-progress {
+        animation: scroll-progress-fill linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0% 100%;
+      }
+    }
+
+    /* 2. View-timeline parallax & scroll-entry reveals */
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      /* Hero multi-plane exit parallax */
+      @keyframes hero-photo-exit {
+        from { transform: translate3d(0, 0, 0) scale(1.06); }
+        to { transform: translate3d(0, 14%, 0) scale(1.13); }
+      }
+
+      @keyframes hero-copy-exit {
+        from { transform: translate3d(0, 0, 0); opacity: 1; }
+        to { transform: translate3d(0, -3.5rem, 0); opacity: 0.15; }
+      }
+
+      wf-gallery {
+        overflow: clip;
+        view-timeline: --hero block;
+      }
+
+      wf-gallery .scene img {
+        transform-origin: center;
+        will-change: transform;
+        animation: hero-photo-exit linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+
+      wf-gallery .hero-copy {
+        will-change: transform, opacity;
+        animation: hero-copy-exit linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 80%;
+      }
+
+      /* Inner-frame image parallax */
+      @keyframes frame-parallax {
+        from { transform: translate3d(0, -6%, 0) scale(1.14); }
+        to { transform: translate3d(0, 6%, 0) scale(1.14); }
+      }
+
+      .parallax-frame {
+        view-timeline: --frame block;
+      }
+
+      .parallax-frame img {
+        will-change: transform;
+        animation: frame-parallax linear both;
+        animation-timeline: --frame;
+        animation-range: cover 0% cover 100%;
+      }
+
+      /* Full-bleed panoramic scrollytelling band */
+      @keyframes panorama-photo-drift {
+        from { transform: translate3d(0, -10%, 0) scale(1.22); }
+        to { transform: translate3d(0, 10%, 0) scale(1.22); }
+      }
+
+      @keyframes panorama-text-drift {
+        from { transform: translate3d(0, 2.25rem, 0); }
+        to { transform: translate3d(0, -1.25rem, 0); }
+      }
+
+      .panorama-band {
+        overflow: clip;
+        view-timeline: --panorama block;
+      }
+
+      .panorama-media img {
+        will-change: transform;
+        animation: panorama-photo-drift linear both;
+        animation-timeline: --panorama;
+        animation-range: cover 0% cover 100%;
+      }
+
+      .panorama-content {
+        will-change: transform;
+        animation: panorama-text-drift linear both;
+        animation-timeline: --panorama;
+        animation-range: cover 10% cover 90%;
+      }
+
+      /* Staggered column depth parallax on desktop */
+      @media (width >= 54rem) {
+        @keyframes col-depth-parallax {
+          from { transform: translate3d(0, var(--col-shift, 18px), 0); }
+          to { transform: translate3d(0, calc(var(--col-shift, 18px) * -1), 0); }
+        }
+
+        .parallax-row {
+          view-timeline: --row block;
+        }
+
+        .parallax-row > .parallax-col:nth-child(3n + 1),
+        .parallax-row > .parallax-col:nth-child(3n + 3) {
+          --col-shift: 18px;
+        }
+
+        .parallax-row > .parallax-col:nth-child(3n + 2) {
+          --col-shift: -22px;
+        }
+
+        .parallax-row > .parallax-col {
+          will-change: transform;
+          animation: col-depth-parallax linear both;
+          animation-timeline: --row;
+          animation-range: cover 0% cover 100%;
+        }
+      }
+
+      /* Coordinated scroll-entry reveals */
+      @keyframes reveal-up {
+        from { opacity: 0; transform: translate3d(0, 2rem, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @keyframes reveal-left {
+        from { opacity: 0; transform: translate3d(-2rem, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @keyframes reveal-right {
+        from { opacity: 0; transform: translate3d(2rem, 0, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      @keyframes reveal-scale {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      [data-reveal] {
+        animation: reveal-up ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-reveal="left"] {
+        animation: reveal-left ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-reveal="right"] {
+        animation: reveal-right ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-reveal="scale"] {
+        animation: reveal-scale ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-reveal][data-stagger="1"] {
+        animation-range: entry 0% entry 65%;
+      }
+
+      [data-reveal][data-stagger="2"] {
+        animation-range: entry 6% entry 75%;
+      }
+
+      [data-reveal][data-stagger="3"] {
+        animation-range: entry 12% entry 85%;
+      }
+    }
+
+    /* 3. Fallback styles only activated by JS in older browsers without scroll-driven animations */
+    .js-scroll-fallback [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 2rem, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-scroll-fallback [data-reveal="left"] {
+      transform: translate3d(-2rem, 0, 0);
+    }
+
+    .js-scroll-fallback [data-reveal="right"] {
+      transform: translate3d(2rem, 0, 0);
+    }
+
+    .js-scroll-fallback [data-reveal="scale"] {
+      transform: scale(0.95);
+    }
+
+    .js-scroll-fallback [data-reveal][data-stagger="2"] {
+      transition-delay: 90ms;
+    }
+
+    .js-scroll-fallback [data-reveal][data-stagger="3"] {
+      transition-delay: 180ms;
+    }
+
+    .js-scroll-fallback [data-reveal].is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

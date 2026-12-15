@@ -1,0 +1,98 @@
+---
+import Language from './Language.astro';
+import { useTranslations, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const anchors = ['inicio', 'servicios', 'galeria', 'testimonios', 'ubicacion'];
+const links = anchors.map((id, i) => ({ id, label: t.nav[i] }));
+---
+<wf-header>
+  <header class="wrap">
+    <div class="bar">
+      <a class="brand" href="#inicio">
+        <svg width="50" height="50" viewBox="4 4 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M8 25a18 18 0 0 1 36 0M9 22h7q5 0 5 5v6m-10-6h3q2 0 2 2v3m10 0V22q0-5 5-5h10m-10 15v-8q0-2 3-2h8m-6 10v-3q0-2 2-2h5M9 36q4-3 9 0t9 0t9 0t8 0m-29 5q3-2 7 0t8 0t8 0"/>
+          <circle cx="20" cy="15" r="3" fill="var(--amber)" stroke="none"/>
+        </svg>
+        <span>El Flaco<small>Waterfall &amp; Sugarcane</small></span>
+      </a>
+      <nav class="desktop">
+        {links.map(({id,label}) => <a href={'#'+id}>{label}</a>)}
+      </nav>
+      <Language lang={lang} />
+      <a class="reserve" href="#contacto">{t.reserve}
+        <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+      <details class="mobile">
+        <summary aria-label={t.menu}><svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h24M1 13h24M1 20h24"/></svg></summary>
+        <nav>
+          {links.map(({id,label}) => <a href={'#'+id}>{label}</a>)}
+          <a href="#contacto">{t.reserve}</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</wf-header>
+<script>
+  customElements.define('wf-header', class extends HTMLElement {
+    connectedCallback() {
+      const update = () => {
+        this.toggleAttribute('scrolled', scrollY > 24);
+        const links = [...this.querySelectorAll<HTMLAnchorElement>('.desktop a')];
+        const active = links.filter(link => document.querySelector(link.hash)!.getBoundingClientRect().top <= innerHeight * .35).pop();
+        links.forEach(link => link.toggleAttribute('data-active', link === active));
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      document.addEventListener('click', event => {
+        const target = event.target as Element;
+        this.querySelectorAll('details').forEach(menu => {
+          if (!menu.contains(target) || target.closest('a')) menu.open = false;
+        });
+      });
+      this.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const menu = this.querySelector('details[open]');
+        menu?.removeAttribute('open');
+        menu?.querySelector('summary')?.focus();
+      });
+    }
+  });
+</script>
+<style>
+  @layer components {
+    wf-header {
+      display: block; position: fixed; inset: 0 0 auto; z-index: 5; color: white;
+      background: var(--forest); transition: background .3s;
+      &:defined:not([scrolled]):not(:has(details[open])) { background: transparent }
+    }
+    .bar, .desktop, .brand, .reserve { display: flex; align-items: center }
+    .bar { height: var(--header); gap: clamp(1rem, 2.2vw, 2.5rem); font-weight: 600; font-size: .94rem; border-bottom: 1px solid #ffffff42 }
+    .brand { gap: .65rem; font: 550 1.85rem/1 var(--display); letter-spacing: -.04em; margin-right: auto }
+    small { display: block; text-transform: uppercase; font: 600 .52rem/1 var(--body); letter-spacing: .14em; margin-top: .35rem }
+    .desktop {
+      margin-right: auto; gap: 2.6vw;
+      & a { padding-block: .45rem; border-bottom: 2px solid transparent }
+      & a:is(:hover, [data-active]) { border-color: var(--amber) }
+    }
+    .reserve { border: 1px solid #fffc; border-radius: 3rem; padding: .65rem 1.35rem; gap: .7rem }
+    .reserve:hover { background: var(--cream); color: var(--forest) }
+    .mobile { display: none }
+    @container (width < 59rem) {
+      .desktop { display: none }
+      .mobile { display: block }
+      summary { cursor: pointer; display: block; padding-block: .6rem }
+      summary::-webkit-details-marker { display: none }
+      nav { position: absolute; top: 100%; inset-inline: calc(-1 * var(--gutter)); padding: 1rem var(--gutter); background: var(--forest) }
+      nav a { display: block; padding: .75rem 0 }
+    }
+    @container (width < 34rem) {
+      .reserve { display: none }
+      .brand { font-size: 1.5rem; gap: .35rem }
+      .brand svg { width: 38px }
+      small { font-size: .43rem }
+    }
+  }
+</style>

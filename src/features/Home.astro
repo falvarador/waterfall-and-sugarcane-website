@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './navigation/Header.astro';
+import Hero from './tours/Hero.astro';
+import Experiences from './tours/Experiences.astro';
+import FarmStory from './tours/FarmStory.astro';
+import Reviews from './visitors/Reviews.astro';
+import Visit from './booking/Visit.astro';
+import { useTranslations, type Locale } from "../i18n";
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<Layout lang={lang}>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Experiences lang={lang} />
+    <FarmStory lang={lang} />
+    <Reviews lang={lang} />
+    <Visit lang={lang} />
+  </main>
+  <footer><div class="wrap"><span>© {new Date().getFullYear()} Waterfall &amp; Sugarcane El Flaco</span><a href="#inicio">{useTranslations(lang).top} ↑</a></div></footer>
+</Layout>
+<style>
+  @layer components {
+    footer { background: var(--forest); color: var(--cream); padding-block: 2rem; font-size: .9rem }
+    footer div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem }
+  }
+</style>

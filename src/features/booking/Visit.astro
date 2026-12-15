@@ -1,0 +1,53 @@
+---
+import { useTranslations, type Locale } from '../../i18n';
+import WhatsApp from './WhatsApp.astro';
+import { phone } from './contact';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const form = import.meta.env.PUBLIC_FORMSPREE_URL;
+const map = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.9523537899595!2d-85.59162978888938!3d10.020790690044398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f9fad17907dfdc3%3A0x839acbf1ac374feb!2sWaterfall%20y%20sugar%20cane%20juice%20%22El%20Flaco%22!5e0!3m2!1ses!2scr!4v1790615719828!5m2!1ses!2scr'.replaceAll('!1ses!', '!1s' + lang + '!');
+---
+<section id="contacto" class="section wrap">
+  <div class="visit">
+    <div data-reveal="up">
+      <p class="eyebrow">{t.contact}</p>
+      <h2>{t.plan}</h2>
+      <ol>{t.steps.map(step => <li>{step}</li>)}</ol>
+      <WhatsApp lang={lang} />
+      <a class="call" href={'tel:+'+phone}>{t.call} +{phone}</a>
+      {form && !form.includes('XXXXXXXX') && (
+        <details>
+          <summary>{t.form}</summary>
+          <form method="post" action={form}>
+            <label>{t.name}<input name="name" autocomplete="name" minlength="2" required /></label>
+            <label>{t.phone}<input type="tel" name="phone" autocomplete="tel" required /></label>
+            <label>{t.email}<input type="email" name="email" autocomplete="email" /></label>
+            <label>{t.body}<textarea name="message" rows="4" required></textarea></label>
+            <button class="button">{t.send}</button>
+          </form>
+        </details>
+      )}
+    </div>
+    <div id="ubicacion" data-reveal="scale" data-stagger="2">
+      <p class="eyebrow">{t.nav[4]}</p>
+      <iframe src={map} title={t.nav[4]} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Waterfall+y+sugar+cane+juice+El+Flaco+Costa+Rica">{t.directions} ↗</a>
+    </div>
+  </div>
+</section>
+<style>
+  @layer components {
+    .visit { display: grid; gap: var(--space) }
+    @container (width > 51rem) { .visit { grid-template-columns: 1fr 1fr } }
+    ol { padding-left: 1.25rem; margin-block: 2rem }
+    li { padding-left: .7rem; margin-block: 1rem }
+    li::marker { font-weight: bold; color: var(--leaf) }
+    iframe { display: block; width: 100%; aspect-ratio: 1.5; min-height: 18rem; border: none; border-radius: 1rem; background: #19332112 }
+    .call, #ubicacion a, summary { display: block; margin-top: 1rem; text-decoration: underline; cursor: pointer; font-weight: 600 }
+    summary { display: list-item }
+    label { display: block; margin-block: 1rem }
+    input, textarea { display: block; width: 100%; border-radius: .5rem; border: 1px solid var(--leaf); padding: .65rem }
+    .visit :global(.button:hover) { background: var(--forest); color: white }
+  }
+</style>

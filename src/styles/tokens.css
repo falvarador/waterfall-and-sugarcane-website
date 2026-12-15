@@ -1,0 +1,15 @@
+@layer tokens {
+  :root {
+    --forest: oklch(28% .052 159);
+    --leaf: oklch(43% .075 151);
+    --amber: oklch(84% .143 83);
+    --cream: oklch(98% .013 90);
+    --muted: oklch(41% .025 154);
+    --display: 'Fraunces Variable', Georgia, serif;
+    --body: 'DM Sans Variable', system-ui, sans-serif;
+    --heading: clamp(2.25rem, 4.2vw, 4rem);
+    --gutter: clamp(1.25rem, 6.5vw, 8rem);
+    --space: clamp(3.5rem, 6vw, 7rem);
+    --header: clamp(4.5rem, 7vw, 6rem);
+  }
+}
