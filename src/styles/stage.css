@@ -1,0 +1,299 @@
+@layer components {
+  wf-stage { display: block }
+  .chapter {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: 6rem var(--gutter);
+  }
+  /* Unenhanced chapters stay in document order, including the reservation link. */
+  wf-stage:not([data-ready]) .tour { display: none }
+  wf-stage[data-ready] {
+    & .scroll-track { height: calc(var(--travel) + 100dvh); overflow-anchor: none }
+    & .stage-viewport { position: fixed; inset: 0; overflow: clip; isolation: isolate }
+    & .chapter { position: absolute; inset: 0; min-height: 0 }
+    & .chapter[inert] { pointer-events: none }
+    & .chapter[data-ahead] { opacity: 0 }
+    & .chapter[inert] .beat { opacity: 0 }
+    &[data-animate] .chapter[inert] .beat { transform: translateY(-12px) }
+    &[data-animate] .chapter[data-ahead] .beat { transform: translateY(12px) }
+  }
+  /* The outgoing photo stays opaque below the next one. The fade finishes
+     even when the wheel stops exactly at a chapter boundary. */
+  wf-stage[data-animate] {
+    & .chapter { transition: opacity 350ms cubic-bezier(.4, 0, .2, 1) }
+    & .beat { transition: opacity 140ms ease, transform 200ms var(--ease-out) }
+    & .chapter:not([inert]) .beat {
+      transition-duration: 240ms, 420ms;
+      transition-delay: 125ms;
+    }
+  }
+
+  .chapter {
+    background: var(--ink);
+    & picture, &::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    & picture { z-index: -2 }
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus, center);
+      user-select: none;
+    }
+    &::before {
+      content: '';
+      z-index: -1;
+      background: linear-gradient(90deg, #04150ded, #06160e85 38%, transparent 68%);
+    }
+  }
+
+  :is(#inicio, #visita) {
+    text-align: center;
+    justify-items: center;
+    & p { margin-inline: auto }
+  }
+  #inicio {
+    --focus: 34% 50%;
+    &::before {
+      background: linear-gradient(90deg, #03130918 24%, #04140a40 44%, #04140aae 78%),
+                  linear-gradient(transparent 54%, #00160e55);
+    }
+    & .beat { margin-left: 41%; max-width: 56% }
+  }
+  #sendero { --focus: 43% 55% }
+  #cana { --focus: 72% 50% }
+  #fogon {
+    justify-items: end;
+    --focus: center 33%;
+    & picture { width: 54%; overflow: clip }
+    &::before { background: linear-gradient(90deg, transparent 12%, #08171140 31%, var(--ink) 54%) }
+  }
+  #visita {
+    &::before { background: linear-gradient(#040f0c66, #04170dbd 48%, #04170d42) }
+    & .beat { max-width: 41rem }
+    & small { display: block; margin-top: 1.6rem; color: var(--cream-muted) }
+    & h2 { font-size: clamp(2.5rem, 5vw, 5rem) }
+  }
+  .beat {
+    width: 100%;
+    max-width: min(43vw, 35rem);
+    text-shadow: 0 2px 14px #00140980;
+    & h2 { margin: .9rem 0 1.25rem; font-size: clamp(2rem,min(4.2vw,7.5svh),4.75rem) }
+    & p:not(.eyebrow) { font-size: clamp(1.03rem,1.35vw,1.3rem); line-height: 1.55 }
+    & a { text-shadow: none }
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #ffda8c;
+    width: fit-content;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: clamp(.69rem, .9vw, .85rem);
+    letter-spacing: .21em;
+  }
+  .eyebrow::before, :is(#inicio, #visita) .eyebrow::after {
+    content: '';
+    width: clamp(1.3rem, 3.4vw, 3.6rem);
+    height: 1px;
+    background: currentColor;
+  }
+  .cover {
+    & h1 {
+      font-size: min(14vw, 26svh);
+      line-height: 1;
+      font-weight: 430;
+      letter-spacing: -.06em;
+      margin: .06em 0 .14em;
+      text-shadow: 0 4px 36px #01160b66;
+    }
+    & em { color: #ffe1a0; font-weight: 360; letter-spacing: -.05em }
+    & .subtitle { font-weight: 500; letter-spacing: .005em; text-wrap: balance }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    wf-stage:not([data-capture]) .cover > * {
+      transition: transform 650ms var(--ease-out), opacity 400ms ease;
+      @starting-style { opacity: 0; transform: translateY(16px) }
+    }
+    .cover h1 { transition-delay: 60ms }
+    .cover .subtitle { transition-delay: 105ms }
+  }
+
+  .actions { margin-top: 2rem; display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center }
+  #ubicacion {
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    &::before { background: linear-gradient(90deg, #03160ff0, #061b11aa) }
+    & .beat {
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      align-items: center;
+      gap: var(--gutter);
+    }
+  }
+  @media (orientation: portrait) {
+    #ubicacion .beat { grid-template-columns: minmax(0, 1fr); gap: 3svh }
+  }
+  @media (height < 45rem) {
+    #fogon .beat > p:not(.eyebrow) { display: none }
+    #ubicacion .beat p:not(.eyebrow) { font-size: .94rem }
+  }
+  @media (height < 36rem) {
+    #ubicacion .beat p:not(.eyebrow), #fogon .eyebrow { display: none }
+  }
+
+  .corner-nav, .tour {
+    position: fixed;
+    inset-inline: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: var(--gutter);
+    pointer-events: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    & > * { pointer-events: auto }
+  }
+  .corner-nav {
+    top: 0;
+    padding-block: max(env(safe-area-inset-top), 3.6svh) 6rem;
+    background: linear-gradient(#02140ec9,transparent);
+  }
+  .corner-actions, .language, .directions, .brand-mark, .continue, .progress {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+  }
+  .corner-actions { gap: clamp(1rem, 2.4vw, 3rem) }
+  .corner-actions .button { padding: .68rem 1.3rem; font-size: inherit }
+  .brand-mark { font: 480 1.14rem/.97 var(--display); letter-spacing: -.025em }
+  .brand-mark svg { color: #ffda8c }
+  .language, .directions { min-height: 44px; transition: color 160ms ease }
+
+  .tour {
+    bottom: 0;
+    padding-block: 6rem max(env(safe-area-inset-bottom), 4.8svh);
+    background: linear-gradient(transparent, #02140ed9);
+  }
+  .progress {
+    gap: 0;
+    & > span:first-child { margin-right: .75rem }
+    & > span:last-child { margin-left: .75rem; color: var(--cream-muted) }
+    & a {
+      display: grid;
+      align-items: center;
+      width: clamp(2.25rem, 3.4vw, 4rem);
+      padding-inline: .16rem;
+      height: 44px;
+    }
+    & a::before, & a span { content: ''; grid-area: 1/1; height: 2px; background: #fff6 }
+    & a[aria-current]::before { background: var(--cream) }
+    & a span { transform-origin: left; background: var(--amber) }
+  }
+  .progress b { display: none }
+  @media (width >= 60rem) {
+    .progress {
+      gap: .45rem;
+      & > span { display: none }
+      & a {
+        width: clamp(6.75rem, 8.4vw, 10rem);
+        grid-template-rows: 1fr auto;
+        gap: .65rem;
+        padding: .15rem 0;
+        color: #ffffffbf;
+        transition: color 160ms ease;
+      }
+      & a span, & a::before { grid-area: 2/1 }
+      & b { display: block; font-size: .85rem; font-weight: 500 }
+      & a[aria-current] { color: #ffda8c }
+      & a[aria-current]::before { background: #ffda8c88 }
+    }
+  }
+  .continue {
+    gap: 1rem;
+    & svg { transition: transform 240ms var(--ease-out) }
+    &.back svg { transform: rotate(180deg) }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.language, .directions, .continue):hover { color: #ffda8c }
+    .progress a:hover { color: white }
+    .progress a:hover::before { background: var(--cream) }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .continue svg { transition: none }
+  }
+  @media (orientation: portrait) {
+    .chapter:not(#visita, #ubicacion) {
+      align-items: end;
+      justify-items: start;
+      &::before { background: linear-gradient(transparent 24%, #02180e66 42%, #03170cee 83%) }
+    }
+    .chapter .beat { max-width: 34rem }
+    #inicio {
+      --focus: 49% 50%;
+      justify-items: center;
+      & .beat { max-width: 100%; margin: 0 0 5svh }
+      &::before { background: linear-gradient(transparent 36%, #0319114d 51%, #031911cf 83%) }
+    }
+    #sendero { --focus: 50% center }
+    #cana {
+      --focus: 72% center;
+      & picture { height: 73% }
+      &::before { background: linear-gradient(transparent 32%, #08171175 53%, var(--ink) 73%) }
+    }
+    #fogon {
+      & picture { width: 100%; height: 75% }
+      &::before { background: linear-gradient(transparent 5%, #08171166 28%, var(--ink) 75%) }
+    }
+    #visita h2 { font-size: clamp(2rem, 8.7vw, 3.8rem) }
+  }
+  @media (width < 46rem) {
+    .directions { display: none }
+    .brand-mark { font-size: .92rem; gap: .3rem }
+    .brand-mark svg { width: 40px }
+    .corner-actions { gap: .9rem; font-size: .84rem }
+    .corner-actions .button { padding: .63rem .95rem; min-height: 44px }
+    .corner-nav { padding-block: 1rem 4rem }
+    .tour { padding-block: 4rem max(1.35rem, env(safe-area-inset-bottom)) }
+    .progress a { width: 7.5vw }
+    .continue span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    @media (orientation: portrait) {
+      .cover h1 { font-size: min(22vw, 24svh); margin-block: .16em .23em }
+    }
+    .cover .subtitle { max-width: 25ch; text-wrap: balance }
+    .eyebrow { font-size: .64rem; gap: .65rem; letter-spacing: .15em }
+    .chapter .beat h2 { font-size: clamp(2rem,8.5vw,3rem) }
+    .actions { margin-top: 1.35rem }
+  }
+  @media (width < 23rem) {
+    .brand-mark span { display: none }
+  }
+  @media (height < 44rem), (aspect-ratio > 2/1) {
+    #visita small { display: none }
+    .corner-nav { padding-block: .5rem 3rem }
+    .tour { padding-block: 3rem .6rem }
+    .chapter { padding-block: 4.5rem }
+    .beat h2 { margin-block: .4rem .65rem }
+    .actions { margin-top: .65rem }
+  }
+  @media (height < 34rem) {
+    .chapter .beat { max-height: calc(100svh - 8.7rem); overflow-y: auto; max-width: min(82vw,34rem) }
+    #fogon .beat { max-width: 56vw }
+    #visita .beat { max-width: 86vw }
+    #visita h2 { font-size: 1.65rem }
+    .chapter .beat h2 { font-size: 1.65rem }
+    .chapter .beat p:not(.eyebrow) { font-size: .95rem }
+    .cover h1 { font-size: min(16vw,23svh) }
+    .chapter .button { padding: .55rem .95rem; font-size: .9rem }
+  }
+}

@@ -1,0 +1,90 @@
+---
+import { useTranslations, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const mapSrc =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3928.9523537899595!2d-85.59162978888938!3d10.020790690044398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f9fad17907dfdc3%3A0x839acbf1ac374feb!2sWaterfall%20y%20sugar%20cane%20juice%20%22El%20Flaco%22!5e0!3m2!1ses!2scr!4v1790615719828!5m2!1ses!2scr'.replaceAll(
+    '!1ses!',
+    '!1s' + lang + '!'
+  );
+---
+<div class="directions-copy">
+  <p class="eyebrow">06 · {t.location}</p>
+  <h2>{t.directionsBtn}</h2>
+  <p>{t.directionsBody}</p>
+  <a class="button" href="https://www.google.com/maps/search/?api=1&query=Waterfall+y+sugar+cane+juice+El+Flaco+Costa+Rica" target="_blank" rel="noopener noreferrer">
+    {t.directions} ↗
+  </a>
+</div>
+<wf-map>
+  <!-- Allow panning and zooming, but keep external navigation on the site's link. -->
+  <iframe
+    data-src={mapSrc}
+    title={t.mapTitle}
+    sandbox="allow-scripts allow-same-origin"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+</wf-map>
+<script>
+  customElements.define('wf-map', class extends HTMLElement {
+    connectedCallback() {
+      const stage = this.closest('wf-stage')!;
+      const chapter = this.closest('section')!;
+      const frame = this.querySelector('iframe')!;
+      const load = () => {
+        if (stage.querySelector('[aria-current="step"]')?.getAttribute('href') !== '#' + chapter.id) return;
+        frame.src = frame.dataset.src!;
+        stage.removeEventListener('chapterchange', load);
+      };
+      stage.addEventListener('chapterchange', load);
+      load();
+    }
+  });
+</script>
+<style>
+  @layer components {
+    .directions-copy { max-width: 29rem }
+    a { margin-top: 1.5rem }
+    wf-map {
+      --map-scale: .9;
+      position: relative;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      height: min(58svh, 33rem);
+      min-height: calc(200px * var(--map-scale) + 2px);
+      overflow: hidden;
+      border: 1px solid #fff4;
+      border-radius: 1.25rem;
+      background: var(--forest);
+    }
+    wf-map:not(:defined) { display: none }
+    /* Google sizes its own controls. Scale the entire embed without cropping it. */
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: calc(100% / var(--map-scale));
+      height: calc(100% / var(--map-scale));
+      transform: scale(var(--map-scale));
+      transform-origin: top left;
+      border: 0;
+    }
+    @media (orientation: portrait) {
+      wf-map { height: min(34svh, 24rem) }
+      a { margin-top: 1rem }
+    }
+    /* Below 300px of embed height Google shows the compact link, clear of the pin. */
+    @media (width < 46rem), (height < 44rem) {
+      wf-map { max-height: calc(298px * var(--map-scale)) }
+    }
+    @media (height < 44rem) {
+      a { margin-top: .65rem }
+      wf-map { height: 28svh }
+    }
+    @media (orientation: landscape) and (height < 44rem) {
+      wf-map { height: min(56svh, 22rem) }
+    }
+  }
+</style>

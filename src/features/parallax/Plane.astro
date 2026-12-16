@@ -1,0 +1,23 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  portrait?: ImageMetadata;
+  alt: string;
+  priority: boolean;
+}
+
+const { src, portrait, alt, priority } = Astro.props;
+const mobile = portrait && await getImage({
+  src: portrait, format: 'webp', quality: 85,
+});
+---
+<picture>
+  {mobile && <source media="(orientation: portrait)" srcset={mobile.src} type="image/webp" />}
+  <Image src={src} alt={alt} class="z-scene" format="webp" quality={85}
+    widths={[960, 1440, src.width].filter(width => width <= src.width)}
+    sizes="(orientation: portrait) 150vh, 100vw" loading="eager"
+    fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+</picture>

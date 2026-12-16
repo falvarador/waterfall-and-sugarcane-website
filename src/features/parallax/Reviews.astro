@@ -1,0 +1,91 @@
+---
+import { useTranslations, type Locale } from '../../i18n';
+interface Props { lang: Locale }
+const t = useTranslations(Astro.props.lang);
+---
+<wf-reviews role="region" aria-label={t.reviewsTitle}>
+  <div class="controls">
+    <span class="rating"><span aria-hidden="true">★</span> 4.9 · {t.reviewCount}</span>
+    <button type="button" aria-label={t.previousReview} aria-controls="reviews">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+    </button>
+    <button type="button" aria-label={t.nextReview} aria-controls="reviews">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+    </button>
+  </div>
+  <div id="reviews" tabindex="0" aria-label={t.reviewsTitle} role="group">
+    {t.quotes.map(({text, author}) => (
+      <figure>
+        <blockquote>“{text}”</blockquote>
+        <figcaption>{author}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <span class="announcement" aria-live="polite" aria-atomic="true"></span>
+</wf-reviews>
+<script>
+  customElements.define('wf-reviews', class extends HTMLElement {
+    connectedCallback() {
+      const row = this.querySelector<HTMLElement>('#reviews')!;
+      const cards = [...row.querySelectorAll('figure')];
+      const announcement = this.querySelector('.announcement')!;
+      let index = 0;
+      const move = (step: number) => {
+        index = (index + step + cards.length) % cards.length;
+        row.scrollTo({left: index * row.clientWidth});
+      };
+      this.querySelectorAll('button').forEach((button, i) => {
+        button.onclick = () => move(i ? 1 : -1);
+      });
+      row.onkeydown = event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1);
+      };
+      row.onscrollend = () => {
+        index = Math.round(row.scrollLeft / row.clientWidth);
+        announcement.textContent = cards[index].innerText;
+      };
+    }
+  });
+</script>
+<style>
+  @layer components {
+    wf-reviews {
+      display: block;
+      border-top: 1px solid #fff4;
+      margin-top: clamp(1rem, 3svh, 2rem);
+      padding-top: .7rem;
+    }
+    .controls { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem }
+    .rating { margin-right: auto; color: #ffda8c; font-size: .9rem }
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      aspect-ratio: 1;
+      border: 1px solid #fff6;
+      border-radius: 50%;
+    }
+    wf-reviews:not(:defined) button { display: none }
+    @media (hover: hover) and (pointer: fine) {
+      button:hover { background: var(--cream); color: var(--ink) }
+    }
+    #reviews {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+    }
+    wf-reviews:defined #reviews { scrollbar-width: none }
+    @media (prefers-reduced-motion: no-preference) {
+      #reviews { scroll-behavior: smooth }
+    }
+    figure { scroll-snap-align: start; padding-right: .5rem }
+    blockquote { font: italic 380 clamp(1rem, 1.45vw, 1.35rem)/1.45 var(--display) }
+    figcaption { font-size: .9rem; margin-top: .6rem; font-weight: 600 }
+    .announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  }
+</style>

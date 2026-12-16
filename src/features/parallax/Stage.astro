@@ -1,0 +1,130 @@
+---
+import { localePath, useTranslations, type Locale } from '../../i18n';
+import WhatsApp from '../booking/WhatsApp.astro';
+import Plane from './Plane.astro';
+import Directions from './Directions.astro';
+import Reviews from './Reviews.astro';
+import valley from '../../assets/valley-vista.png';
+import waterfall from '../../assets/waterfall.png';
+import pool from '../../assets/waterfall-pool.png';
+import trail from '../../assets/trail.png';
+import howler from '../../assets/howler-monkey.png';
+import cane from '../../assets/cane.png';
+import hearth from '../../assets/wood-fire.png';
+import mountains from '../../assets/mountain-panorama.png';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const alternate = lang === 'es' ? 'en' : 'es';
+const [article, ...name] = t.coverTitle.split(' ');
+const chapters = [
+  { id: 'inicio', title: t.coverTitle, body: t.coverSubtitle, src: waterfall, portrait: pool, alt: t.alts.waterfall },
+  { id: 'sendero', title: t.ch2Title, body: t.ch2Body, src: trail, portrait: howler, alt: t.alts.forest },
+  { id: 'cana', title: t.ch3Title, body: t.ch3Body, src: cane, alt: t.alts.cane },
+  { id: 'fogon', title: t.ch4Title, body: t.ch4Body, src: hearth, alt: t.alts.hearth },
+  { id: 'visita', title: t.ch5Title, body: t.ch5Body, src: mountains, alt: t.alts.mountains },
+  { id: 'ubicacion', title: t.directionsBtn, body: t.directionsBody, src: valley, alt: '' },
+];
+---
+<wf-stage>
+  <nav class="corner-nav" aria-label={t.brand}>
+    <a class="brand-mark" href="#inicio" aria-label={t.topLabel}>
+      <svg viewBox="0 0 52 52" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="19" cy="15" r="3" fill="var(--amber)" stroke="none"/>
+        <path d="M5 26a21 21 0 0 1 42 0M6 21h10q5 0 5 5v7m-14-7h6q3 0 3 3v3m10 1V21q0-5 5-5h13m-13 17v-9q0-3 3-3h12m-10 11v-4q0-2 2-2h9M6 37q4-3 10 0t10 0t10 0t10 0m-34 5q3-2 8 0t8 0t10 0"/>
+      </svg>
+      <span>Waterfall &amp;<br/>Sugarcane</span>
+    </a>
+    <div class="corner-actions">
+      <wf-lang-switcher>
+        <a class="language" href={localePath(Astro.url.pathname, alternate)} hreflang={alternate} aria-label={t.language}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+          </svg>{t.alternateLabel}
+        </a>
+      </wf-lang-switcher>
+      <a class="directions" href="#ubicacion">{t.directionsBtn}</a>
+      <button type="button" class="button" popovertarget="booking">
+        {t.reserveBtn}
+        <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="scroll-track">
+    <div class="stage-viewport">
+      {chapters.map(({id, title, body, src, portrait, alt}, i) => (
+        <section id={id} class="chapter" data-chapter={i+1} aria-label={t.chapters[i]}>
+          <Plane src={src} portrait={portrait} alt={alt} priority={i === 0} />
+          <div class="beat" data-beat={i+1}>
+            {id === 'ubicacion' ? <Directions lang={lang} /> : i === 0 ? (
+              <div class="cover">
+                <p class="eyebrow">Guanacaste, Costa Rica</p>
+                <h1>{article} <em>{name.join(' ')}</em></h1>
+                <p class="subtitle">{body}</p>
+              </div>
+            ) : (
+              <>
+                <p class="eyebrow">0{i+1} · {t.chapters[i]}</p>
+                <h2>{title}</h2>
+                <p>{body}</p>
+              </>
+            )}
+            {id === 'fogon' && <Reviews lang={lang} />}
+            {id === 'visita' && (
+              <>
+                <div class="actions">
+                  <WhatsApp lang={lang} />
+                  <a class="button button-ghost" href="#ubicacion">{t.directionsBtn}</a>
+                </div>
+                <small>© {new Date().getFullYear()} Waterfall &amp; Sugarcane El Flaco</small>
+              </>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+  <nav class="tour" aria-label={t.tour}>
+    <div class="progress">
+      <span aria-hidden="true" data-number>01</span>
+      {chapters.map(({id}, i) => (
+        <a href={'#'+id} aria-label={t.chapters[i]}>
+          <span></span>
+          <b>{t.chapters[i]}</b>
+        </a>
+      ))}
+      <span aria-hidden="true">{String(chapters.length).padStart(2, '0')}</span>
+    </div>
+    <a class="continue" href="#sendero" data-next={t.next} data-explore={t.explore} data-top={t.topLabel}>
+      <span>{t.explore}</span>
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="22" cy="22" r="21"/>
+        <path stroke-width="1.6" d="M22 12v20m-8-8 8 8 8-8"/>
+      </svg>
+    </a>
+  </nav>
+</wf-stage>
+<script>
+  import { initParallaxStage } from '../../scripts/stage';
+  customElements.define('wf-stage', class extends HTMLElement {
+    private events = new AbortController();
+    connectedCallback() {
+      this.events = new AbortController();
+      initParallaxStage(this, this.events.signal);
+    }
+    disconnectedCallback() { this.events.abort(); }
+  });
+  customElements.define('wf-lang-switcher', class extends HTMLElement {
+    connectedCallback() {
+      const link = this.querySelector('a')!;
+      link.search = location.search;
+      const marker = this.closest('wf-stage')?.querySelector<HTMLAnchorElement>('[aria-current="step"]');
+      link.hash = marker?.hash ?? location.hash;
+      this.closest('wf-stage')?.addEventListener('chapterchange', (event) => {
+        link.hash = (event as CustomEvent<string>).detail;
+      });
+    }
+  });
+</script>
