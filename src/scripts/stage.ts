@@ -1,13 +1,17 @@
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
-const boundaries = [0.175, 0.395, 0.615, 0.835];
-const stops = [0, 0.285, 0.505, 0.725, 1];
-const radius = 0.058;
-
 export function initParallaxStage(stage: HTMLElement, signal: AbortSignal) {
-  const chapters = [...stage.querySelectorAll<HTMLElement>('.chapter')].map((root, i) => ({
+  const sections = [...stage.querySelectorAll<HTMLElement>('.chapter')];
+  const boundaries = sections.slice(1).map((_, i) => (i + 1) / sections.length);
+  const stops = sections.map((_, i) => {
+    if (i === 0) return 0;
+    if (i === sections.length - 1) return 1;
+    return (i + .5) / sections.length;
+  });
+  const radius = .3 / sections.length;
+  const chapters = sections.map((root, i) => ({
     root,
-    picture: root.querySelector('img')!,
+    picture: root.querySelector<HTMLImageElement>('.z-scene')!,
     start: i === 0 ? 0 : boundaries[i - 1] - radius,
     end: i === boundaries.length ? 1 : boundaries[i] + radius,
   }));
@@ -118,6 +122,7 @@ export function initParallaxStage(stage: HTMLElement, signal: AbortSignal) {
   }
 
   if (screenshot) stage.dataset.capture = '';
+  stage.style.setProperty('--travel', (sections.length * 104) + 'svh');
   stage.dataset.ready = '';
   measure();
   if (position !== null) window.scrollTo({top: position * distance, behavior: 'instant'});
@@ -140,7 +145,16 @@ export function initParallaxStage(stage: HTMLElement, signal: AbortSignal) {
   for (const event of ['wheel', 'touchstart', 'keydown']) {
     window.addEventListener(event, interruptNavigation, { passive: true, signal });
   }
-  window.addEventListener('resize', () => { measure(); schedule(); }, { signal });
+  window.addEventListener('resize', () => {
+    const oldDistance = distance;
+    measure();
+    // Rotation changes the scroll track height and can clamp scrollY before resize.
+    if (distance !== oldDistance && previousP >= 0) {
+      navigating = false;
+      window.scrollTo({ top: previousP * distance, behavior: 'instant' });
+    }
+    schedule();
+  }, { signal });
   window.addEventListener('hashchange', () => goTo(location.hash), { signal });
   motion.addEventListener('change', resetPointer, { signal });
   document.addEventListener('pointerleave', resetPointer, { signal });
@@ -157,7 +171,8 @@ export function initParallaxStage(stage: HTMLElement, signal: AbortSignal) {
       event.preventDefault();
       const destination = chapters.findIndex(({root}) => '#' + root.id === link.hash);
       const adjacentClick = event.detail > 0 && Math.abs(destination - active) === 1;
-      goTo(link.hash, link === next || adjacentClick);
+      const smooth = link === next || link.matches('.brand-mark') || link.hash === '#ubicacion';
+      goTo(link.hash, smooth || adjacentClick);
     }, { signal });
   });
 }

@@ -2,6 +2,9 @@
 import { localePath, useTranslations, type Locale } from '../../i18n';
 import WhatsApp from '../booking/WhatsApp.astro';
 import Plane from './Plane.astro';
+import Directions from './Directions.astro';
+import Reviews from './Reviews.astro';
+import valley from '../../assets/valley-vista.png';
 import waterfall from '../../assets/waterfall.png';
 import pool from '../../assets/waterfall-pool.png';
 import trail from '../../assets/trail.png';
@@ -21,6 +24,7 @@ const chapters = [
   { id: 'cana', title: t.ch3Title, body: t.ch3Body, src: cane, alt: t.alts.cane },
   { id: 'fogon', title: t.ch4Title, body: t.ch4Body, src: hearth, alt: t.alts.hearth },
   { id: 'visita', title: t.ch5Title, body: t.ch5Body, src: mountains, alt: t.alts.mountains },
+  { id: 'ubicacion', title: t.directionsBtn, body: t.directionsBody, src: valley, alt: '' },
 ];
 ---
 <wf-stage>
@@ -40,8 +44,8 @@ const chapters = [
           </svg>{t.alternateLabel}
         </a>
       </wf-lang-switcher>
-      <button type="button" class="directions" data-open-dialog="dialog-map">{t.directionsBtn}</button>
-      <button type="button" class="button" data-open-dialog="dialog-book">
+      <a class="directions" href="#ubicacion">{t.directionsBtn}</a>
+      <button type="button" class="button" popovertarget="booking">
         {t.reserveBtn}
         <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
       </button>
@@ -54,7 +58,7 @@ const chapters = [
         <section id={id} class="chapter" data-chapter={i+1} aria-label={t.chapters[i]}>
           <Plane src={src} portrait={portrait} alt={alt} priority={i === 0} />
           <div class="beat" data-beat={i+1}>
-            {i === 0 ? (
+            {id === 'ubicacion' ? <Directions lang={lang} /> : i === 0 ? (
               <div class="cover">
                 <p class="eyebrow">Guanacaste, Costa Rica</p>
                 <h1>{article} <em>{name.join(' ')}</em></h1>
@@ -67,20 +71,12 @@ const chapters = [
                 <p>{body}</p>
               </>
             )}
-            {i === 3 && (
-              <>
-                <figure class="quote-card">
-                  <blockquote>“{t.ch4Quote}”</blockquote>
-                  <figcaption>{t.ch4Author}</figcaption>
-                </figure>
-                <button type="button" class="button button-ghost" data-open-dialog="dialog-reviews">{t.reviewsBtn}</button>
-              </>
-            )}
-            {i === 4 && (
+            {id === 'fogon' && <Reviews lang={lang} />}
+            {id === 'visita' && (
               <>
                 <div class="actions">
                   <WhatsApp lang={lang} />
-                  <button type="button" class="button button-ghost" data-open-dialog="dialog-map">{t.directionsBtn}</button>
+                  <a class="button button-ghost" href="#ubicacion">{t.directionsBtn}</a>
                 </div>
                 <small>© {new Date().getFullYear()} Waterfall &amp; Sugarcane El Flaco</small>
               </>
@@ -99,7 +95,7 @@ const chapters = [
           <b>{t.chapters[i]}</b>
         </a>
       ))}
-      <span aria-hidden="true">05</span>
+      <span aria-hidden="true">{String(chapters.length).padStart(2, '0')}</span>
     </div>
     <a class="continue" href="#sendero" data-next={t.next} data-explore={t.explore} data-top={t.topLabel}>
       <span>{t.explore}</span>

@@ -61,7 +61,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .button:hover, .dialog-close:hover {
+    .button:hover {
       background: var(--cream);
       color: var(--ink);
       border-color: var(--cream);
@@ -76,5 +76,4 @@
   }
 
   [hidden] { display: none !important }
-  html:has(dialog[open]) { overflow: hidden }
 }

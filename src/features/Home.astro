@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Stage from './parallax/Stage.astro';
-import Dialogs from './parallax/Dialogs.astro';
+import Booking from './booking/Booking.astro';
 import type { Locale } from '../i18n';
 
 interface Props {
@@ -15,5 +15,5 @@ const { lang } = Astro.props;
   <main>
     <Stage lang={lang} />
   </main>
-  <Dialogs lang={lang} />
+  <Booking lang={lang} />
 </Layout>

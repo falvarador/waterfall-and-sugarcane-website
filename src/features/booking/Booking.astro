@@ -1,0 +1,217 @@
+---
+import { Image } from 'astro:assets';
+import { useTranslations, type Locale } from '../../i18n';
+import { phone } from './contact';
+import WhatsApp from './WhatsApp.astro';
+import fields from '../../assets/cane-fields.png';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const form = import.meta.env.PUBLIC_FORMSPREE_URL;
+---
+<wf-booking>
+  <aside id="booking" popover="auto" aria-labelledby="booking-title">
+    <header>
+      <Image src={fields} width={880} format="webp" alt="" />
+      <button type="button" class="dialog-close" popovertarget="booking" popovertargetaction="hide" autofocus>
+        {t.close}
+        <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 2l12 12M14 2 2 14"/>
+        </svg>
+      </button>
+      <p class="eyebrow">{t.brand}</p>
+      <h2 id="booking-title">{t.bookingTitle}</h2>
+    </header>
+    <div class="content">
+      <form class="visit" action={'https://wa.me/' + phone} method="get" target="_blank" rel="noopener noreferrer">
+        <p>{t.bookingHint}</p>
+        <div class="fields">
+          <label>
+            <span>{t.visitDate}</span>
+            <input type="date" required />
+          </label>
+          <label>
+            <span>{t.guests}</span>
+            <input type="number" inputmode="numeric" min="1" step="1" value="2" required />
+          </label>
+        </div>
+        <label>
+          {t.optionalNote}
+          <textarea rows="2" maxlength="600"></textarea>
+        </label>
+        <input type="hidden" name="text" value={t.message} />
+        <button type="submit" class="button">{t.book} ↗</button>
+      </form>
+      <div class="direct"><WhatsApp lang={lang} /></div>
+      <a class="call" href={'tel:+' + phone}>{t.call} +{phone}</a>
+      {form && !form.includes('XXXXXXXX') && (
+        <details>
+          <summary>{t.form}</summary>
+          <form class="dialog-form" method="post" action={form}>
+            <label>
+              {t.name}
+              <input name="name" autocomplete="name" minlength="2" required />
+            </label>
+            <label>
+              {t.phone}
+              <input type="tel" name="phone" autocomplete="tel" required />
+            </label>
+            <label>
+              {t.email}
+              <input type="email" name="email" autocomplete="email" />
+            </label>
+            <label>
+              {t.body}
+              <textarea name="message" rows="3" required></textarea>
+            </label>
+            <button class="button" type="submit">{t.send}</button>
+          </form>
+        </details>
+      )}
+    </div>
+  </aside>
+</wf-booking>
+
+<script>
+  customElements.define('wf-booking', class extends HTMLElement {
+    connectedCallback() {
+      const panel = this.querySelector('aside')!;
+      const form = this.querySelector<HTMLFormElement>('.visit')!;
+      const date = form.querySelector<HTMLInputElement>('[type=date]')!;
+      const guests = form.querySelector<HTMLInputElement>('[type=number]')!;
+      const note = form.querySelector('textarea')!;
+      const message = form.querySelector<HTMLInputElement>('[name=text]')!;
+      const [dateLabel, guestsLabel] = form.querySelectorAll('.fields span');
+      const greeting = message.value;
+      const displayDate = new Intl.DateTimeFormat(document.documentElement.lang, {
+        dateStyle: 'long', timeZone: 'UTC',
+      });
+      panel.ontoggle = () => {
+        if (panel.matches(':popover-open')) {
+          date.min = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Costa_Rica' }).format(new Date());
+        }
+      };
+      form.onsubmit = () => {
+        message.value = [
+          greeting,
+          dateLabel.textContent + ': ' + displayDate.format(date.valueAsDate!),
+          guestsLabel.textContent + ': ' + guests.value,
+          note.value.trim(),
+        ].filter(Boolean).join('\n');
+      };
+    }
+  });
+</script>
+
+<style>
+  @layer components {
+    aside {
+      --entry: translateX(100%);
+      --pad: clamp(1.35rem, 3vw, 2.5rem);
+      position: fixed;
+      inset: 0 0 0 auto;
+      margin: 0;
+      padding: 0;
+      width: min(30rem, 100%);
+      height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      color: var(--cream);
+      background: var(--forest);
+      box-shadow: -1rem 0 4rem #02120c44;
+      color-scheme: dark;
+    }
+    aside::backdrop { background: #02140dc2 }
+    @media (width < 46rem) {
+      aside {
+        --entry: translateY(100%);
+        inset: auto 0 0;
+        width: 100%;
+        height: auto;
+        max-height: 92dvh;
+        border-radius: 1.5rem 1.5rem 0 0;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (transition-behavior: allow-discrete) {
+        aside, aside::backdrop {
+          transition: transform 240ms cubic-bezier(.32,.72,0,1), opacity 240ms ease,
+                      display 240ms allow-discrete, overlay 240ms allow-discrete;
+        }
+        aside { transform: var(--entry) }
+        aside::backdrop { opacity: 0 }
+        aside:popover-open {
+          transform: none;
+          transition-duration: 360ms;
+          @starting-style { transform: var(--entry) }
+        }
+        aside:popover-open::backdrop {
+          opacity: 1;
+          @starting-style { opacity: 0 }
+        }
+      }
+    }
+    header {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(5rem, 14dvh, 9rem) var(--pad) 1.35rem;
+      background: linear-gradient(transparent, var(--forest));
+    }
+    header img {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mask-image: linear-gradient(#000b, transparent);
+    }
+    h2 { margin-top: .5rem; font-size: clamp(2rem, 5vw, 2.7rem) }
+    .dialog-close {
+      position: absolute;
+      top: 1rem;
+      right: var(--pad);
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      padding: .5rem 1rem;
+      min-height: 44px;
+      border-radius: 2rem;
+      background: #081711cf;
+      border: 1px solid #fff6;
+      font-size: var(--text-sm);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .dialog-close:hover { background: var(--cream); color: var(--ink) }
+    }
+    .content {
+      padding: 0 var(--pad) max(var(--pad), env(safe-area-inset-bottom));
+      display: grid;
+      gap: 1.1rem;
+    }
+    form { display: grid; gap: 1rem }
+    .fields { display: grid; grid-template-columns: 1.6fr 1fr; gap: .75rem }
+    label { display: grid; gap: .35rem; min-width: 0; font-size: var(--text-sm) }
+    input, textarea {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.9rem;
+      padding: .6rem .7rem;
+      border-radius: .6rem;
+      border: 1px solid #fff5;
+      background: var(--ink);
+      font-size: 1rem;
+    }
+    textarea { resize: vertical }
+    .call { text-align: center; color: var(--cream); text-decoration: underline; text-underline-offset: .25rem }
+    summary { cursor: pointer; margin-bottom: .8rem }
+    wf-booking:defined .direct, wf-booking:not(:defined) .visit { display: none }
+    @media (height < 44rem) {
+      header { padding-top: 4.5rem; padding-bottom: .8rem }
+      header .eyebrow { display: none }
+      form { gap: .7rem }
+    }
+  }
+</style>
