@@ -14,6 +14,7 @@
     --text-body: clamp(1rem, min(1.15vw, 2.05dvh), 1.125rem);
     --text-sm: 0.9rem;
 
-    --gutter: clamp(1.5rem, 6vw, 7rem);
+    --gutter: clamp(1.15rem, 5vw, 6rem);
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
   }
 }

@@ -17,6 +17,7 @@ const mapSrc =
   );
 ---
 
+<wf-dialogs>
 <dialog id="dialog-book" class="site-dialog" closedby="any" aria-labelledby="dialog-book-title">
   <div class="dialog-head">
     <h2 id="dialog-book-title">{t.reserveBtn}</h2>
@@ -94,3 +95,161 @@ const mapSrc =
     ))}
   </div>
 </dialog>
+
+</wf-dialogs>
+<style>
+@layer components {
+  dialog.site-dialog {
+    margin: auto;
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(86dvh, 42rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border: 1px solid rgba(246, 244, 236, 0.2);
+    border-radius: 1.25rem;
+    background: var(--forest);
+    color: var(--cream);
+    overscroll-behavior: contain;
+  }
+
+  dialog.site-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(8, 23, 17, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .dialog-head h2 {
+    font-size: 1.6rem;
+  }
+
+  .dialog-close {
+    padding: 0.45rem 0.9rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(246, 244, 236, 0.35);
+    font-size: var(--text-sm);
+    transition: transform 100ms var(--ease-out);
+  }
+
+  .dialog-stack {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .dialog-form {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .dialog-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--text-sm);
+  }
+
+  .dialog-form input,
+  .dialog-form textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid rgba(246, 244, 236, 0.28);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .dialog-map-frame {
+    width: 100%;
+    aspect-ratio: 1.45;
+    min-height: 16rem;
+    border: 0;
+    border-radius: 0.9rem;
+    background: var(--ink);
+  }
+
+  .review-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .review-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(246, 244, 236, 0.16);
+  }
+
+  .review-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .review-item blockquote {
+    margin: 0.35rem 0;
+    font: italic 380 var(--text-body)/1.45 var(--display);
+  }
+
+  .review-item figcaption {
+    font-size: var(--text-sm);
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    dialog.site-dialog, dialog.site-dialog::backdrop {
+      opacity: 0;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out),
+                  display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+    dialog.site-dialog[open], dialog.site-dialog[open]::backdrop {
+      opacity: 1;
+      transition-duration: 250ms;
+      @starting-style { opacity: 0 }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.site-dialog { transform: translateY(8px) scale(.97) }
+      dialog.site-dialog[open] {
+        transform: none;
+        @starting-style { transform: translateY(8px) scale(.97) }
+      }
+    }
+  }
+}
+</style>
+<script>
+  customElements.define('wf-dialogs', class extends HTMLElement {
+    private events = new AbortController();
+    connectedCallback() {
+      this.events = new AbortController();
+      const { signal } = this.events;
+      document.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const id = event.target.closest<HTMLElement>('[data-open-dialog]')?.dataset.openDialog;
+        if (!id) return;
+        const dialog = this.querySelector<HTMLDialogElement>('#' + id);
+        if (!dialog) return;
+        const frame = dialog.querySelector<HTMLIFrameElement>('iframe[data-src]');
+        if (frame && !frame.src) frame.src = frame.dataset.src!;
+        dialog.showModal();
+      }, { signal });
+      this.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog.close(), { signal });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const {left, right, top, bottom} = dialog.getBoundingClientRect();
+            if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+              dialog.close();
+            }
+          }, { signal });
+        }
+      });
+    }
+    disconnectedCallback() { this.events.abort(); }
+  });
+</script>
