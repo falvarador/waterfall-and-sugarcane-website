@@ -23,7 +23,7 @@ export default {
   ch3Title: 'Del trapiche directo al vaso',
   ch3Body: 'Molemos la caña cultivada en la finca al instante frente a ti para servir un jugo frío, dulce y sin aditivos.',
 
-  ch4Title: 'Tres generaciones en esta tierra',
+  ch4Title: 'Cuatro generaciones en esta tierra',
   ch4Body: 'Más de 500 familias han descansado en nuestras hamacas y compartido la mesa junto al fogón tradicional de la finca.',
   previousReview: 'Opinión anterior',
   nextReview: 'Opinión siguiente',

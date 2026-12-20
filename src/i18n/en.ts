@@ -25,7 +25,7 @@ export default {
   ch3Title: 'Straight from the press to your glass',
   ch3Body: 'We crush farm-grown sugarcane right in front of you and pour it chilled with nothing added.',
 
-  ch4Title: 'Three generations on this land',
+  ch4Title: 'Four generations on this land',
   ch4Body: 'Over 500 families have rested in our hammocks and gathered around our outdoor wood-fired hearth.',
   previousReview: 'Previous review',
   nextReview: 'Next review',
