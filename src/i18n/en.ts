@@ -41,14 +41,8 @@ export default {
 
   ch5Title: 'Your day at the waterfall awaits',
   ch5Body: 'Message us your preferred date and group size, receive direct farm directions and enjoy the full guided visit.',
-  form: 'Send an inquiry',
   close: 'Close',
   call: 'Call',
-  name: 'Full name',
-  phone: 'Phone',
-  email: 'Email (optional)',
-  body: 'Message',
-  send: 'Send message',
   directions: 'Open in Google Maps',
   reviewsTitle: 'Visitor reviews',
   quotes: [

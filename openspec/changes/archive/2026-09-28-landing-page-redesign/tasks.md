@@ -4,7 +4,7 @@
 
 - [x] 1.1 Actualizar `src/styles/global.css`: expandir el bloque `@theme` con los nuevos roles semánticos de color (`--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-primary`, `--color-primary-dark`, `--color-accent`, `--color-text`, `--color-text-muted`, `--color-border`, `--color-white`). Verificar que `astro dev` compile sin errores y que los tokens sean inspeccionables en DevTools > Styles.
 
-- [x] 1.2 Añadir las variables de entorno necesarias al `.env.example` del proyecto: `PUBLIC_WHATSAPP_NUMBER`, `PUBLIC_FORMSPREE_URL`. Verificar que el archivo exista con valores de ejemplo documentados.
+- [x] 1.2 Añadir las variables de entorno necesarias al `.env.example` del proyecto: `PUBLIC_WHATSAPP_NUMBER`. Verificar que el archivo exista con valores de ejemplo documentados.
 
 ## 2. Layout y Estructura Global
 
@@ -50,7 +50,7 @@
 
 ## 8. Componente ContactBlock + WhatsApp FAB
 
-- [x] 8.1 Crear `src/components/ContactBlock.astro` con el `<form action={formspreeUrl} method="POST">` con campos `name`, `tel`/`email` y `textarea`, todos con `required` y tipos correctos, más botón de envío. Verificar que la validación HTML nativa previene envío con campos vacíos (test manual en browser).
+- [x] 8.1 Crear el formulario de reserva HTML nativo envuelto en un Light DOM Web Component (`<wf-booking>`) con `action="https://wa.me/[número]"`, `method="get"` y `target="_blank"`, que arma el mensaje en `<input type="hidden" name="text">` y abre el chat oficial de WhatsApp en una nueva pestaña. Verificar que la validación HTML nativa previene envío con campos vacíos (test manual en browser).
 
 - [x] 8.2 Añadir la columna de información de contacto estática en `ContactBlock.astro`: `<a href="tel:...">`, `<a href="https://wa.me/...">`, `<a href="mailto:...">` y horario de atención. Verificar que en mobile el click en `tel:` intenta iniciar llamada.
 
