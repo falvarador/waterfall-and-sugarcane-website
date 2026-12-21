@@ -57,11 +57,11 @@ Junto al formulario (layout de 2 columnas en desktop, apilado en mobile) SHALL m
 - **WHEN** un usuario en mobile hace click en el enlace de teléfono
 - **THEN** SHALL intentar iniciar una llamada telefónica al número de destino
 
-### Requirement: Acción del formulario configurable
+### Requirement: Envío nativo a WhatsApp vía Web Component en Light DOM
 
-El `<form>` SHALL tener su `action` apuntando a un endpoint o servicio de formularios externo (ej: Formspree, Netlify Forms) configurable vía variable de entorno o prop del componente. En ausencia de acción configurada, el formulario SHALL mostrar los datos en consola (modo desarrollo) sin errores.
+El `<form>` SHALL usar validación HTML nativa con `action="https://wa.me/[número]"`, `method="get"` y `target="_blank"`, envuelto en un Light DOM Web Component (`<wf-booking>`) que construye el mensaje en `<input type="hidden" name="text">` y abre el chat oficial de WhatsApp en una nueva pestaña. Si el Web Component no está definido, SHALL ocultarse el formulario y mostrarse el enlace directo a WhatsApp.
 
-#### Scenario: Envío exitoso con Formspree configurado
+#### Scenario: Envío exitoso hacia WhatsApp
 
-- **WHEN** el usuario completa todos los campos requeridos y hace click en "Enviar"
-- **THEN** el formulario SHALL enviarse al endpoint configurado y SHALL mostrar un mensaje de confirmación al usuario (éxito o error)
+- **WHEN** el usuario completa la fecha y cantidad de personas (más nota opcional) y hace click en el botón de reserva
+- **THEN** el componente arma la URL oficial `https://wa.me/[número]?text=...` y el navegador abre el chat en una nueva pestaña con el mensaje precargado

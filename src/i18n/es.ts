@@ -39,14 +39,8 @@ export default {
 
   ch5Title: 'Tu día en la cascada te espera',
   ch5Body: 'Escríbenos con tu fecha y número de personas, recibe las indicaciones exactas y ven a disfrutar el recorrido completo.',
-  form: 'Enviar una consulta',
   close: 'Cerrar',
   call: 'Llamar',
-  name: 'Nombre completo',
-  phone: 'Teléfono',
-  email: 'Correo electrónico (opcional)',
-  body: 'Mensaje',
-  send: 'Enviar mensaje',
   directions: 'Abrir en Google Maps',
   reviewsTitle: 'Opiniones de visitantes',
   quotes: [

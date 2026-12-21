@@ -8,7 +8,6 @@ import fields from '../../assets/cane-fields.png';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const form = import.meta.env.PUBLIC_FORMSPREE_URL;
 ---
 <wf-booking>
   <aside id="booking" popover="auto" aria-labelledby="booking-title">
@@ -24,7 +23,7 @@ const form = import.meta.env.PUBLIC_FORMSPREE_URL;
       <h2 id="booking-title">{t.bookingTitle}</h2>
     </header>
     <div class="content">
-      <form class="visit" action={'https://wa.me/' + phone} method="get" target="_blank" rel="noopener noreferrer">
+      <form class="visit" action={'https://wa.me/' + phone} method="get" target="_blank">
         <p>{t.bookingHint}</p>
         <div class="fields">
           <label>
@@ -45,30 +44,6 @@ const form = import.meta.env.PUBLIC_FORMSPREE_URL;
       </form>
       <div class="direct"><WhatsApp lang={lang} /></div>
       <a class="call" href={'tel:+' + phone}>{t.call} +{phone}</a>
-      {form && !form.includes('XXXXXXXX') && (
-        <details>
-          <summary>{t.form}</summary>
-          <form class="dialog-form" method="post" action={form}>
-            <label>
-              {t.name}
-              <input name="name" autocomplete="name" minlength="2" required />
-            </label>
-            <label>
-              {t.phone}
-              <input type="tel" name="phone" autocomplete="tel" required />
-            </label>
-            <label>
-              {t.email}
-              <input type="email" name="email" autocomplete="email" />
-            </label>
-            <label>
-              {t.body}
-              <textarea name="message" rows="3" required></textarea>
-            </label>
-            <button class="button" type="submit">{t.send}</button>
-          </form>
-        </details>
-      )}
     </div>
   </aside>
 </wf-booking>
@@ -206,7 +181,6 @@ const form = import.meta.env.PUBLIC_FORMSPREE_URL;
     }
     textarea { resize: vertical }
     .call { text-align: center; color: var(--cream); text-decoration: underline; text-underline-offset: .25rem }
-    summary { cursor: pointer; margin-bottom: .8rem }
     wf-booking:defined .direct, wf-booking:not(:defined) .visit { display: none }
     @media (height < 44rem) {
       header { padding-top: 4.5rem; padding-bottom: .8rem }

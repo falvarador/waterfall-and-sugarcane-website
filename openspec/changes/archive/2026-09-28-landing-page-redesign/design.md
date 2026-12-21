@@ -42,23 +42,23 @@ Ver `proposal.md → Why` para la motivación completa.
 
 ```css
 @theme {
-  /* Fondos */
-  --color-bg:            #F9F9F7;   /* página principal */
-  --color-surface:       #FFFFFF;   /* tarjetas, formularios */
-  --color-surface-raised: #EEF7EF;  /* navbar sticky, hover cards */
+  /* Backgrounds */
+  --color-bg:            #F9F9F7;   /* main page */
+  --color-surface:       #FFFFFF;   /* cards, forms */
+  --color-surface-raised: #EEF7EF;  /* sticky navbar, hover cards */
 
-  /* Marca */
-  --color-primary:       #3D7A47;   /* verde esmeralda profundo */
-  --color-primary-dark:  #2E5C34;   /* hover/active de primary */
-  --color-accent:        #F59E0B;   /* ámbar dorado — estrellas, badges */
+  /* Branding */
+  --color-primary:       #3D7A47;   /* deep emerald green */
+  --color-primary-dark:  #2E5C34;   /* primary hover/active states */
+  --color-accent:        #F59E0B;   /* golden amber — stars, badges */
 
-  /* Texto */
-  --color-text:          #1C2B1E;   /* texto principal — verde muy oscuro */
-  --color-text-muted:    #5C6B5E;   /* subtítulos, metadatos */
-  --color-border:        #D4E4D6;   /* bordes sutiles */
+  /* Text */
+  --color-text:          #1C2B1E;   /* primary text — very dark green */
+  --color-text-muted:    #5C6B5E;   /* subtitles, metadata */
+  --color-border:        #D4E4D6;   /* subtle borders */
   --color-white:         #FFFFFF;
 
-  /* Fuentes (existentes, mantenidas) */
+  /* Fonts (existing, retained) */
   --font-family-sans:    Montserrat, sans-serif;
   --font-family-serif:   'Playfair Display', serif;
 }
@@ -77,7 +77,7 @@ Ver `proposal.md → Why` para la motivación completa.
 **Razón**: El browser resource hinting prioriza `<img fetchpriority="high">` con seguridad sin configuración adicional; es el patrón recomendado por la guía `optimize-image-priority` de modern-web-guidance.
 
 ```html
-<!-- Estructura del Hero image layer -->
+<!-- Hero image layer structure -->
 <picture class="absolute inset-0 w-full h-full">
   <source type="image/avif" srcset="hero.avif" />
   <source type="image/webp" srcset="hero.webp" />
@@ -122,7 +122,7 @@ Ver `proposal.md → Why` para la motivación completa.
 Un `<script>` inline mínimo en `Layout.astro`, solo ejecutado cuando `CSS.supports(...)` es `false`, usa `IntersectionObserver` con `threshold: 0.15` para añadir la clase `.is-visible`.
 
 ```css
-/* Para el fallback JS */
+/* For the JS fallback */
 @supports not ((animation-timeline: view()) and (animation-range: entry)) {
   [data-reveal] {
     opacity: 0;
@@ -165,11 +165,11 @@ hover:shadow-xl hover:scale-[1.02] transition-transform duration-200
 
 ---
 
-### D6: Formulario HTML nativo sin isla de JS (en primera iteración)
+### D6: Formulario HTML nativo + Light DOM Web Component hacia WhatsApp
 
-**Decisión**: `ContactBlock.astro` usa `<form action="[FORMSPREE_URL]" method="POST">` con validación HTML nativa. Formspree maneja el envío y la confirmación con su redirect, sin JS en el sitio. La URL de Formspree se inyecta como `import.meta.env.PUBLIC_FORMSPREE_URL`.
+**Decisión**: `Booking.astro` envuelve un `<form action="https://wa.me/[número]" method="get" target="_blank">` en un Light DOM Web Component (`<wf-booking>`) con validación HTML nativa. Al enviar, el componente arma el mensaje en `<input type="hidden" name="text">` y el navegador abre el chat oficial de WhatsApp en una nueva pestaña.
 
-**Alternativa considerada**: Preact/React isla con `fetch` + estado de UI de éxito/error. Se deja como mejora futura (un segundo cambio) cuando se quiera una confirmación visual inline sin redirect.
+**Alternativa considerada**: Servicio externo de formularios (como un endpoint de terceros) o isla de Preact/React. Descartado para mantener cero dependencias externas y llevar al visitante directamente al chat de WhatsApp.
 
 ---
 
@@ -191,7 +191,7 @@ hover:shadow-xl hover:scale-[1.02] transition-transform duration-200
 
 - **[Riesgo] Imágenes del hero en URLs externas (picsum.photos en producción)** → Migración: reemplazar URLs con imágenes reales del negocio en AVIF/WebP antes del lanzamiento. Esta tarea está marcada en `tasks.md`.
 - **[Riesgo] Safari 26 para scroll-driven animations** → Safari 26 se lanzó en Sep 2025 (iOS 26 / macOS Tahoe). Los usuarios con Safari <26 verán los elementos sin animación reveal (degradación graceful, no broken). Mitigación: los estilos por defecto muestran los elementos visibles.
-- **[Trade-off] Formulario con redirect de Formspree** → La UX de confirmación es un redirect a página de Formspree en lugar de un mensaje inline. Aceptable para la v1; se mejora en una segunda iteración con una isla de Preact.
+- **[Trade-off] Redirección a WhatsApp en nueva pestaña** → Al enviar el formulario, el usuario revisa y envía el mensaje en WhatsApp en lugar de ver una confirmación inline. Aceptable porque WhatsApp es el canal principal de reserva directa y evita servicios de formularios externos.
 - **[Trade-off] No se usa `astro:assets` para optimización automática de imágenes** → Las imágenes remotas requieren configuración adicional de dominio en `astro.config.mjs`. Se deja para cuando el cliente provea imágenes propias alojadas.
 - **[Riesgo] Número de WhatsApp hardcodeado** → El número debe parametrizarse como variable de entorno (`PUBLIC_WHATSAPP_NUMBER`) para facilitar cambios futuros sin editar componentes.
 
