@@ -11,7 +11,7 @@ export default {
   message: 'Hola, me gustaría reservar una visita a Waterfall & Sugarcane El Flaco.',
 
   coverTitle: 'El Flaco',
-  coverSubtitle: 'Cascada privada y jugo de caña recién molido',
+  coverSubtitle: 'Cascada natural y jugo de caña recién molido',
   chapters: ['La cascada', 'El sendero', 'La caña', 'El fogón', 'Tu visita', 'Cómo llegar'],
   tour: 'Recorrido por la finca',
   explore: 'Explora la finca',

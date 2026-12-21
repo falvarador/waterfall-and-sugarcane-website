@@ -13,7 +13,7 @@ export default {
   message: 'Hi, I would like to book a visit to Waterfall & Sugarcane El Flaco.',
 
   coverTitle: 'El Flaco',
-  coverSubtitle: 'Private waterfall and freshly pressed sugarcane juice',
+  coverSubtitle: 'Natural waterfall and freshly pressed sugarcane juice',
   chapters: ['The waterfall', 'The trail', 'Sugarcane', 'The hearth', 'Your visit', 'Directions'],
   tour: 'Farm tour',
   explore: 'Explore the farm',
