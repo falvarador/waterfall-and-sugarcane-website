@@ -11,7 +11,7 @@ export default {
   message: 'Hola, me gustaría reservar una visita a Waterfall & Sugarcane El Flaco.',
 
   coverTitle: 'El Flaco',
-  coverSubtitle: 'Cascada privada y jugo de caña recién molido',
+  coverSubtitle: 'Cascada natural y jugo de caña recién molido',
   chapters: ['La cascada', 'El sendero', 'La caña', 'El fogón', 'Tu visita', 'Cómo llegar'],
   tour: 'Recorrido por la finca',
   explore: 'Explora la finca',
@@ -23,7 +23,7 @@ export default {
   ch3Title: 'Del trapiche directo al vaso',
   ch3Body: 'Molemos la caña cultivada en la finca al instante frente a ti para servir un jugo frío, dulce y sin aditivos.',
 
-  ch4Title: 'Tres generaciones en esta tierra',
+  ch4Title: 'Cuatro generaciones en esta tierra',
   ch4Body: 'Más de 500 familias han descansado en nuestras hamacas y compartido la mesa junto al fogón tradicional de la finca.',
   previousReview: 'Opinión anterior',
   nextReview: 'Opinión siguiente',
